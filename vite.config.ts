@@ -1,8 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig(({ command, isPreview }) => ({
+// served from the domain root on both she1028.github.io and Vercel
+export default defineConfig({
   plugins: [react()],
-  // GitHub Pages serves the repo at /My-Portfolio/, only the dev server stays at the root
-  base: command === 'serve' && !isPreview ? '/' : '/My-Portfolio/',
-}))
+})
