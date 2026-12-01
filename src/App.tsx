@@ -1,0 +1,82 @@
+import { useLayoutEffect, useRef, type ComponentType } from 'react';
+import About from './components/About';
+import Contact from './components/Contact';
+import CursorRing from './components/CursorRing';
+import Hero from './components/Hero';
+import Journey from './components/Journey';
+import Navbar from './components/Navbar';
+import Particles from './components/Particles';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import { usePage, type PageId } from './hooks/usePage';
+import { useReveal } from './hooks/useReveal';
+
+const PAGES: Record<PageId, ComponentType> = {
+    home: Hero,
+    about: About,
+    skills: Skills,
+    projects: Projects,
+    journey: Journey,
+    contact: Contact,
+};
+
+export default function App() {
+    const page = usePage();
+    useReveal(page);
+    const main = useRef<HTMLElement>(null);
+
+    // each page opens at the top, focus lets the keyboard scroll it
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        main.current?.scrollTo({ top: 0, behavior: 'instant' });
+        main.current?.focus({ preventScroll: true });
+    }, [page]);
+
+    return (
+        <>
+            <div className="bg-particles" aria-hidden="true">
+                <Particles
+                    particleColors={['#ffffff', '#ffffff', '#ffffff']}
+                    particleCount={270}
+                    particleSpread={12.5}
+                    speed={0.05}
+                    particleBaseSize={100}
+                    glow={0.5}
+                    twinkle={0.3}
+                    moveParticlesOnHover
+                    hoverEffect="repel"
+                    sizeRandomness={0.25}
+                    shape="circle"
+                    depthOfField={0}
+                    connections={false}
+                    connectionDistance={110}
+                    particleHoverFactor={0.55}
+                    hoverRadius={100}
+                    drift="up"
+                    driftSpeed={1}
+                    alphaParticles={false}
+                    disableRotation={false}
+                    cameraDistance={20}
+                    variation={0}
+                    opacity={1}
+                    clickBurst={false}
+                    intro={false}
+                    lightMode={false}
+                />
+            </div>
+
+            <Navbar />
+
+            {/* hidden pages stay mounted so they keep their state */}
+            <main ref={main} tabIndex={-1}>
+                {Object.entries(PAGES).map(([id, Section]) => (
+                    <div className="page" key={id} hidden={id !== page}>
+                        <Section />
+                    </div>
+                ))}
+            </main>
+
+            <CursorRing />
+        </>
+    );
+}
