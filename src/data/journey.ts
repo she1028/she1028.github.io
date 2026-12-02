@@ -5,6 +5,9 @@ export interface Milestone {
     org: string;
     desc: string;
     credential?: string;
+    // link to the certificate, and a picture of it in public/
+    link?: string;
+    image?: string;
 }
 
 const CERTIFICATE_ICON = 'patch-check-fill';
@@ -31,6 +34,17 @@ export const JOURNEY: Milestone[] = [
         title: 'Data Science Essentials with Python',
         org: 'Cisco Networking Academy',
         desc: 'Python fundamentals for data analysis: working with data, basic statistics, and visualization.',
+        image: 'img/certificates/data-science-python.png',
+        link: 'img/certificates/Data_Science_Essentials_with_Python.pdf',
+    },
+    {
+        icon: CERTIFICATE_ICON,
+        date: 'December 2025',
+        title: 'Seminar on AI and Machine Learning',
+        org: 'PUP Research Institute for Strategic Foresight and Innovation',
+        desc: 'Certificate of participation for "From Algorithms to Intelligence: Your Journey into Artificial Intelligence & Machine Learning", held at PUP Santo Tomas.',
+        image: 'img/certificates/seminar-ai-ml.png',
+        link: 'img/certificates/e-Certificate for Seminar on AI and ML.pdf',
     },
     {
         icon: 'trophy-fill',
@@ -46,7 +60,20 @@ export const JOURNEY: Milestone[] = [
         org: 'freeCodeCamp',
         desc: 'Semantic HTML, modern CSS, Flexbox, Grid, and responsive layouts, practiced through hands-on projects.',
         credential: 'fcc-a3ed6823-bab3-4a02-a136-7acbcacc3ce8-rwdv9',
+        image: 'img/certificates/FCC certificate.png',
+        link: 'https://freecodecamp.org/certification/fcc-a3ed6823-bab3-4a02-a136-7acbcacc3ce8/responsive-web-design-v9',
     },
 ];
 
-export const CERTIFICATE_COUNT = JOURNEY.filter((m) => m.icon === CERTIFICATE_ICON).length;
+// the order the Journey section shows the certificates in
+const CERTIFICATE_ORDER = [
+    'Data Science Essentials with Python',
+    'Responsive Web Design',
+    'Seminar on AI and Machine Learning',
+];
+
+export const CERTIFICATES = JOURNEY
+    .filter((m) => m.icon === CERTIFICATE_ICON)
+    .sort((a, b) => CERTIFICATE_ORDER.indexOf(a.title) - CERTIFICATE_ORDER.indexOf(b.title));
+
+export const CERTIFICATE_COUNT = CERTIFICATES.length;

@@ -11,7 +11,7 @@ const GROUPS = [
     { selector: '.sk-stats', from: 'up' },
     { selector: '#projects .lead-text, .bento-card', from: 'up' },
     { selector: '#projects .btn-outline-soft', from: 'up' },
-    { selector: '.timeline-item', from: 'left' },
+    { selector: '.journey-label, .moment, .cert-card', from: 'up' },
     { selector: '#contact .lead-text, #contact .d-flex, .quote-card, #contact .social-row, #contact .small', from: 'up' },
 ];
 
