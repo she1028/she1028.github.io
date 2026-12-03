@@ -2,6 +2,7 @@ import Offcanvas from 'bootstrap/js/dist/offcanvas';
 import { useRef } from 'react';
 import { usePage, type PageId } from '../hooks/usePage';
 import { asset } from '../asset';
+import AccessibilityMenu from './AccessibilityMenu';
 
 const ICONS: Record<PageId, string> = {
     home: 'house',
@@ -93,11 +94,10 @@ export default function Navbar() {
                         <a href={asset('files/Shella-May-Cuenca-Resume.pdf')} target="_blank" rel="noopener"
                             className="btn btn-grad btn-sm w-100">Resume
                             <i className="bi bi-file-earmark-arrow-down ms-1"></i></a> */}
-                        <a href="#contact" className="btn btn-grad btn-sm w-100" onClick={closeMenu}>
-                            Let's Talk <i className="bi bi-arrow-up-right ms-1"></i>
-                        </a>
-                        <p className="sidebar-copy">© 2026 · <a href="https://github.com/she1028/she1028.github.io"
-                            target="_blank" rel="noopener" className="footer-link">View source</a></p>
+                        <div className="sidebar-copy">
+                            <AccessibilityMenu />
+                            <p>© 2026<br />Shella May Cuenca. All rights reserved.</p>
+                        </div>
                     </div>
                 </div>
             </aside>

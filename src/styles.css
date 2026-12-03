@@ -3,7 +3,7 @@
      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
      --grain-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
      /* purple glow from the top right, shared by the sidebar and the card containers */
-     --surface-tint: radial-gradient(120% 90% at 100% 0%, rgba(139, 108, 255, 0.14), transparent 55%);
+     --surface-tint: radial-gradient(120% 90% at 100% 0%, rgba(126, 111, 181, 0.14), transparent 55%);
      --sidebar-w: 300px;
      --bg: #0A0E1B;
      --bg-alt: #0D1224;
@@ -11,11 +11,11 @@
      --card-2: #151b30;
      --border: rgba(255, 255, 255, 0.08);
      --text-soft: #9CA3B8;
-     --purple: #8B6CFF;
-     --purple-2: #5B4BFF;
-     --purple-Pink: #d421d1;
-     --purple-pink-2: rgb(255, 131, 253);
-     --purple-pink-3: #f769ee;
+     --purple: #7E6FB5;
+     --purple-2: #5E548F;
+     --purple-Pink: #8E3F8C;
+     --purple-pink-2: #AE6BAB;
+     --purple-pink-3: #C48FC1;
      --grad: linear-gradient(135deg, var(--purple-pink-2), var(--purple-Pink));
  }
 
@@ -66,8 +66,8 @@
      font-size: 12.5px;
      font-weight: 600;
      color: var(--purple-pink-3);
-     background: rgba(139, 108, 255, 0.12);
-     border: 1px solid rgba(139, 108, 255, 0.25);
+     background: rgba(126, 111, 181, 0.12);
+     border: 1px solid rgba(126, 111, 181, 0.25);
      padding: 5px 14px;
      border-radius: 20px;
      /* margin-bottom: 14px; */
@@ -159,6 +159,7 @@
          background: var(--grain), var(--surface-tint), rgba(13, 18, 36, 0.75);
          -webkit-backdrop-filter: blur(14px);
          backdrop-filter: blur(14px);
+         border-radius: 0 24px 24px 0;
      }
  }
 
@@ -171,8 +172,20 @@
          overflow: hidden;
      }
 
+     /* sidebar and content sit together as one group, centered on the screen:
+        --edge is the space on each side, never less than 16px.
+        --spare is the room left over once the content is at full width, and
+        the edges take 1.9x of it, but the content never gets narrower than 760px,
+        below that the Projects grid drops to its cramped layout */
+     :root {
+         --gap: 24px;
+         --content-max: 1100px;
+         --spare: max(0px, calc((100vw - var(--sidebar-w) - var(--gap) - var(--content-max)) / 2 - 16px));
+         --edge: calc(16px + min(var(--spare) * 1.9, max(0px, calc((100vw - var(--sidebar-w) - var(--gap) - 760px) / 2 - 16px))));
+     }
+
      body {
-         padding-left: var(--sidebar-w);
+         padding-left: calc(var(--edge) + var(--sidebar-w) + var(--gap));
      }
 
      main {
@@ -182,6 +195,7 @@
          height: 100dvh;
          overflow-x: hidden;
          overflow-y: auto;
+         padding-right: var(--edge);
      }
 
      /* auto margins center short pages without clipping tall ones */
@@ -194,21 +208,24 @@
          padding: 48px 0;
      }
 
-     /* side space grows with the screen, about 5% each */
+     /* the content column starts one gap away from the sidebar */
      main .container {
-         width: 92%;
-         max-width: 1320px;
-         padding-inline: 12px;
+         width: 100%;
+         max-width: var(--content-max);
+         margin-inline: 0;
+         padding-inline: 0;
      }
 
      .sidebar-inner {
          position: fixed;
-         top: 0;
-         bottom: 0;
-         left: 0;
+         top: 16px;
+         bottom: 16px;
+         left: var(--edge);
          width: var(--sidebar-w);
          height: auto;
          z-index: 1020;
+         border: 1px solid var(--border);
+         border-radius: 24px;
      }
 
      section[id],
@@ -304,7 +321,7 @@
 
  .side-link.active {
      color: #fff;
-     background: rgba(139, 108, 255, 0.16);
+     background: rgba(126, 111, 181, 0.16);
  }
 
  .side-link.active i {
@@ -317,9 +334,44 @@
  }
 
  .sidebar-copy {
-     margin: 12px 0 0;
-     font-size: 13px;
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     margin: 0;
+     text-align: left;
+     font-size: 12.5px;
+     line-height: 1.45;
      color: var(--text-soft);
+ }
+
+ .sidebar-copy p {
+     margin: 0;
+ }
+
+ .sidebar-badge {
+     flex-shrink: 0;
+     display: grid;
+     place-items: center;
+     width: 46px;
+     height: 46px;
+     padding: 0;
+     border: 0;
+     border-radius: 50%;
+     font-size: 22px;
+     color: #000;
+     background: #f5f2ea;
+     cursor: pointer;
+     transition: transform 0.2s;
+ }
+
+ .sidebar-badge:hover {
+     transform: scale(1.06);
+ }
+
+ .sidebar-badge:focus-visible,
+ .a11y-panel button:focus-visible {
+     outline: 2px solid #2f7bd0;
+     outline-offset: 2px;
  }
 
  /* tighter on short laptop screens so it fits without scrolling */
@@ -391,15 +443,16 @@
  .home-top {
      display: flex;
      flex-wrap: wrap;
-     align-items: flex-start;
+     align-items: center;
      justify-content: space-between;
      gap: 16px;
-     margin-bottom: 18px;
+     margin-bottom: 22px;
  }
 
  .home-title {
      margin: 0 0 10px;
-     font-size: clamp(34px, 3.6vw, 52px);
+     /* as big as fits on one line beside the contact button */
+     font-size: clamp(32px, calc((100cqi - 240px) / 16.2), 64px);
      font-weight: 800;
      letter-spacing: -0.02em;
      line-height: 1.1;
@@ -443,6 +496,16 @@
 
  .drivers-label {
      flex-shrink: 0;
+     color: inherit;
+     text-decoration: none;
+ }
+
+ .drivers-label:hover h2 {
+     color: var(--purple-pink-3);
+ }
+
+ .drivers-label h2 {
+     transition: color 0.2s;
  }
 
  .drivers-kicker {
@@ -537,7 +600,7 @@
 
  .home-card:hover {
      color: #EDEEF3;
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
      transform: translateY(-3px);
  }
 
@@ -558,8 +621,12 @@
      transform: none;
  }
 
- .home-card-wide {
+ .home-card-span2 {
      grid-column: span 2;
+ }
+
+ .home-card-wide {
+     grid-column: 1 / -1;
      flex-direction: row;
      gap: 20px;
      padding-bottom: 0;
@@ -585,8 +652,8 @@
      align-items: center;
      justify-content: center;
      font-size: 18px;
-     color: #fff;
-     background: var(--grad);
+     color: #000;
+     background: #fff;
  }
 
  .home-card-head h3 {
@@ -626,6 +693,14 @@
      border-top: 1px solid var(--border);
  }
 
+ .home-moments {
+     margin: 0;
+     padding-top: 6px;
+     border-top: 1px solid var(--border);
+     font-size: 12px;
+     color: var(--text-soft);
+ }
+
  .home-awards strong,
  .home-awards span {
      display: block;
@@ -635,126 +710,6 @@
  .home-awards span {
      font-size: 12px;
      color: var(--text-soft);
- }
-
- /* two rows of skills sliding opposite ways */
- .skill-rows {
-     display: flex;
-     flex-direction: column;
-     gap: 8px;
-     margin-block: auto;
-     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
- }
-
- .skill-row {
-     display: block;
-     overflow: hidden;
- }
-
- .skill-track {
-     display: flex;
-     width: max-content;
-     animation: skill-slide 80s linear infinite;
-     animation-play-state: paused;
- }
-
- .home-card:hover .skill-track,
- .home-card:focus-visible .skill-track {
-     animation-play-state: running;
- }
-
- .skill-track.is-reverse {
-     animation-direction: reverse;
- }
-
- @keyframes skill-slide {
-     to {
-         transform: translateX(-50%);
-     }
- }
-
- .skill-pill {
-     display: flex;
-     align-items: center;
-     gap: 7px;
-     margin-right: 8px;
-     padding: 6px 13px;
-     border: 1px solid rgba(255, 255, 255, 0.12);
-     border-radius: 999px;
-     background: var(--card-2);
-     font-size: 12.5px;
-     font-weight: 600;
-     white-space: nowrap;
- }
-
- .skill-pill i {
-     color: #fff;
- }
-
- .home-orb {
-     width: 88px;
-     height: 88px;
-     border-radius: 50%;
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     font-size: 34px;
-     background: var(--card-2);
-     border: 8px solid rgba(139, 108, 255, 0.12);
- }
-
- .home-orbit {
-     --ring-x: 118px;
-     --ring-y: 66px;
-     position: relative;
-     margin: auto auto 10px;
- }
-
- /* tiles wait behind the rocket, then fly out to the ring */
- .orbit-tile {
-     position: absolute;
-     top: 50%;
-     left: 50%;
-     width: 30px;
-     height: 30px;
-     margin: -15px 0 0 -15px;
-     padding: 5px;
-     border-radius: 8px;
-     background: #f4f4ef;
-     box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.8);
-     opacity: 0;
-     transform: scale(0.4);
-     transition: transform 0.35s ease var(--delay), opacity 0.25s ease var(--delay);
- }
-
- .orbit-tile img {
-     display: block;
-     width: 100%;
-     height: 100%;
- }
-
- .home-focus:hover .orbit-tile,
- .home-focus:focus-visible .orbit-tile {
-     opacity: 1;
-     transform: translate(calc(var(--x) * var(--ring-x)), calc(var(--y) * var(--ring-y)));
- }
-
- .home-focus:hover .home-pill,
- .home-focus:focus-visible .home-pill {
-     opacity: 0;
- }
-
- .home-pill {
-     transition: opacity 0.2s;
-     align-self: center;
-     margin-bottom: auto;
-     padding: 5px 14px;
-     border-radius: 999px;
-     background: #EDEEF3;
-     color: #0A0E1B;
-     font-size: 12.5px;
-     font-weight: 700;
  }
 
  .home-note {
@@ -778,6 +733,10 @@
  @container (max-width: 800px) {
      .home-grid {
          grid-template-columns: repeat(2, minmax(0, 1fr));
+     }
+
+     .home-card-span2 {
+         grid-column: auto;
      }
  }
 
@@ -806,7 +765,8 @@
      }
  }
 
- /* home fills the screen so the space above and below stays equal */
+ /* home keeps its natural height and sits in the middle of the screen,
+    the space above and below stays equal instead of stretching the cards */
  @media (min-width: 1200px) {
      main > .page:not([hidden]):has(> .home) {
          display: flex;
@@ -822,24 +782,9 @@
          padding: 16px 0;
      }
 
-     /* capped so the cards don't get stretched on very tall screens */
      .home > .container {
-         display: flex;
-         flex-direction: column;
-         flex: 1;
-         width: 92%;
-         max-height: 920px;
+         width: 100%;
          margin-block: auto;
-     }
-
-     .home .bento-wrap {
-         display: flex;
-         flex-direction: column;
-         flex: 1;
-     }
-
-     .home-grid {
-         flex: 1;
      }
  }
 
@@ -854,13 +799,8 @@
          margin-bottom: 16px;
      }
 
-     .home-top .status-pill {
-         margin-bottom: 12px !important;
-     }
-
      .home-title {
          margin-bottom: 8px;
-         font-size: 36px;
      }
 
      .home-sub {
@@ -912,11 +852,6 @@
          --view-h: 165px;
      }
 
-     .home-orbit {
-         --ring-x: 108px;
-         --ring-y: 52px;
-     }
-
      .home-awards li {
          padding: 3px 0;
      }
@@ -929,17 +864,6 @@
      .home-awards span {
          font-size: 11.5px;
          line-height: 1.3;
-     }
-
-     .home-orbit {
-         margin-bottom: 8px;
-     }
-
-     .home-orb {
-         width: 56px;
-         height: 56px;
-         font-size: 22px;
-         border-width: 5px;
      }
 
      .home-note {
@@ -972,10 +896,6 @@
      .home-top,
      .drivers {
          margin-bottom: 12px;
-     }
-
-     .home-top .status-pill {
-         margin-bottom: 8px !important;
      }
 
      .home-title {
@@ -1016,35 +936,6 @@
  html.js .reveal.is-visible {
      opacity: 1;
      transform: none;
- }
-
- .status-pill {
-     display: inline-flex;
-     align-items: center;
-     gap: 8px;
-     font-size: 12.5px;
-     font-weight: 600;
-     color: #3DDC84;
-     background: rgba(61, 220, 132, 0.1);
-     border: 1px solid rgba(61, 220, 132, 0.3);
-     padding: 5px 14px;
-     border-radius: 20px;
- }
-
- .dot-live {
-     width: 7px;
-     height: 7px;
-     border-radius: 50%;
-     background: #3DDC84;
-     display: inline-block;
-     box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
-     animation: pulse 2s infinite;
- }
-
- @keyframes pulse {
-     0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6); }
-     70% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); }
-     100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); }
  }
 
  .section-title {
@@ -1089,11 +980,11 @@
      width: 44px;
      height: 44px;
      border-radius: 10px;
-     background: var(--grad);
      display: flex;
      align-items: center;
      justify-content: center;
-     color: #fff;
+     color: #000;
+     background: #fff;
      font-size: 18px;
      flex-shrink: 0;
  }
@@ -1186,8 +1077,8 @@
      height: 40px;
      border-radius: 11px;
      font-size: 17px;
-     color: #fff;
-     background: var(--grad);
+     color: #000;
+     background: #fff;
  }
 
  .sk-head h3 {
@@ -1432,7 +1323,7 @@
  }
 
  .creative-card:hover {
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
  }
 
  .creative-thumb {
@@ -1751,7 +1642,7 @@
  }
 
  .bento-card:hover {
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
      transform: translateY(-3px);
  }
 
@@ -1889,6 +1780,31 @@
      background: linear-gradient(transparent, var(--card));
  }
 
+ /* dark fade and a caption that appear while the screenshots are hovered */
+ .shot-caption {
+     position: absolute;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     z-index: 2;
+     margin: 0;
+     padding: 56px 18px 16px;
+     font-size: 14px;
+     font-weight: 600;
+     line-height: 1.4;
+     color: #fff;
+     background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+     opacity: 0;
+     transform: translateY(8px);
+     transition: opacity 0.25s, transform 0.25s;
+     pointer-events: none;
+ }
+
+ .shot-scroller:hover .shot-caption {
+     opacity: 1;
+     transform: none;
+ }
+
  /* kept inside the card so each screenshot shows edge to edge */
  .scroller-side {
      position: absolute;
@@ -1898,17 +1814,24 @@
      width: 48%;
  }
 
+ /* two identical sets stacked, the strip slides up by exactly one set and repeats */
  .scroll-strip {
+     animation: preview-scroll var(--scroll-time, 9s) linear infinite;
+     animation-play-state: paused;
+ }
+
+ .shot-set {
      display: flex;
      flex-direction: column;
      gap: 14px;
-     padding: 12px 0 28px;
-     animation: preview-scroll var(--scroll-time, 9s) linear infinite alternate;
-     animation-play-state: paused;
+     padding: 12px 0 14px;
  }
 
  .scroller-side .scroll-strip {
      --scroll-time: 8s;
+ }
+
+ .scroller-side .shot-set {
      padding-top: 22px;
  }
 
@@ -1920,13 +1843,8 @@
  }
 
  @keyframes preview-scroll {
-     from {
-         transform: translateY(0);
-     }
-
      to {
-         /* Stop when the last window's bottom reaches the bottom of the view */
-         transform: translateY(calc(-100% + var(--view-h)));
+         transform: translateY(-50%);
      }
  }
 
@@ -2097,7 +2015,7 @@
 
  .reel-spin:hover {
      background: #1c2340;
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
  }
 
  @media (max-width: 767.98px) {
@@ -2448,7 +2366,7 @@
      overflow: auto;
      color: #EDEEF3;
      background: var(--card);
-     border: 1px solid rgba(247, 105, 238, 0.35);
+     border: 1px solid rgba(196, 143, 193, 0.35);
      border-radius: 22px;
      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
  }
@@ -2520,7 +2438,7 @@
 
  .pd-close:hover {
      background: #1c2340;
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
  }
 
  .pd-grid {
@@ -2684,7 +2602,7 @@
      font-size: 12px;
      font-weight: 600;
      color: var(--purple-pink-3);
-     background: rgba(139, 108, 255, 0.12);
+     background: rgba(126, 111, 181, 0.12);
      padding: 4px 10px;
      border-radius: 6px;
  }
@@ -2810,7 +2728,7 @@
 
  .screen-tabs button:hover {
      color: #fff;
-     border-color: rgba(247, 105, 238, 0.5);
+     border-color: rgba(196, 143, 193, 0.5);
  }
 
  .screen-tabs button.is-active {
@@ -2824,7 +2742,7 @@
      position: absolute;
      inset: 0;
      z-index: -1;
-     background: linear-gradient(90deg, rgba(212, 33, 209, 0.55), rgba(139, 108, 255, 0.55));
+     background: linear-gradient(90deg, rgba(142, 63, 140, 0.55), rgba(126, 111, 181, 0.55));
      transform-origin: left;
      transform: scaleX(1);
  }
@@ -2855,7 +2773,7 @@
      background: #05070d;
      border: 2px solid rgba(255, 255, 255, 0.15);
      padding: 10px;
-     box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(212, 33, 209, 0.5);
+     box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(142, 63, 140, 0.5);
  }
 
  .phone-notch {
@@ -2906,14 +2824,6 @@
      color: var(--purple-pink-3);
  }
 
- .footer-link {
-     color: var(--purple-pink-3);
- }
-
- .footer-link:hover {
-     color: var(--purple-pink-2);
- }
-
  /* ---------- JOURNEY ---------- */
  #journey.section {
      padding: 28px 0 56px;
@@ -2957,7 +2867,7 @@
  }
 
  .moment:not(.is-open):hover {
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
  }
 
  /* darkens the photo so the text on top stays readable */
@@ -3091,7 +3001,7 @@
  }
 
  .cert-card:hover {
-     border-color: rgba(247, 105, 238, 0.6);
+     border-color: rgba(196, 143, 193, 0.6);
  }
 
  .cert-image {
@@ -3273,22 +3183,8 @@
 
 
  @media (prefers-reduced-motion: reduce) {
-     .dot-live {
-         animation: none;
-     }
-
-     .skill-track {
-         animation: none;
-     }
-
      .home-arrow {
          transition: none;
-     }
-
-     /* the logos fade in place instead of flying out */
-     .orbit-tile {
-         transform: translate(calc(var(--x) * var(--ring-x)), calc(var(--y) * var(--ring-y)));
-         transition: opacity 0.25s;
      }
 
      /* no sliding, the tools wrap instead */
@@ -3326,3 +3222,230 @@
          animation: none;
      }
  }
+
+
+/* ---------- ACCESSIBILITY ---------- */
+/* the panel opens above the round button in the sidebar */
+.a11y-panel {
+    position: fixed;
+    z-index: 2000;
+    width: min(262px, calc(100vw - 24px));
+    padding: 14px;
+    border-radius: 20px;
+    color: #14120e;
+    background: #f5f1e8;
+    box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.7);
+    outline: none;
+    font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+}
+
+.a11y-panel button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.a11y-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.a11y-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.a11y-close {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    font-size: 12px;
+    color: #4a463e;
+    background: #e6e1d6;
+}
+
+.a11y-label {
+    margin: 0 0 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a756a;
+}
+
+.a11y-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.a11y-sizes button {
+    height: 36px;
+    border: 1px solid #d3cdc0;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #14120e;
+    background: #e6e1d6;
+}
+
+.a11y-sizes button[aria-pressed="true"] {
+    border-color: #2f7bd0;
+    color: #fff;
+    background: #2f7bd0;
+}
+
+.a11y-switches {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+.a11y-switches li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 2px;
+}
+
+.a11y-switch-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.a11y-switch-text span {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: #7a756a;
+}
+
+.a11y-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 38px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #dad5ca;
+    transition: background 0.2s;
+}
+
+.a11y-switch span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #14120e;
+    transition: transform 0.2s;
+}
+
+.a11y-switch[aria-checked="true"] {
+    background: #2f7bd0;
+}
+
+.a11y-switch[aria-checked="true"] span {
+    background: #fff;
+    transform: translateX(16px);
+}
+
+.a11y-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14120e;
+    background: #e6e1d6;
+}
+
+.a11y-reset:disabled {
+    cursor: default;
+    color: #a39e92;
+    background: #ece8de;
+}
+
+/* text size: zoom the sidebar and the pages, which reflows them like browser zoom */
+html[data-text-size="1"] main > .page,
+html[data-text-size="1"] .sidebar-inner > * {
+    zoom: 1.12;
+}
+
+html[data-text-size="2"] main > .page,
+html[data-text-size="2"] .sidebar-inner > * {
+    zoom: 1.25;
+}
+
+/* high contrast: brighter text and clearer edges */
+html[data-contrast] {
+    --border: rgba(255, 255, 255, 0.45);
+    --text-soft: #e3e6ef;
+    --card: #04060d;
+    --card-2: #080b16;
+}
+
+html[data-contrast] body {
+    color: #fff;
+}
+
+html[data-contrast] :where(.home-card, .bento-card, .sk-card, .sk-chip, .cert-card, .drivers, .drivers-window,
+    .sidebar-inner, .pj-filter, .moment, .home-note, .sk-stat, .shot-frame) {
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* underline links: card links underline their title instead of every line of text */
+html[data-underline] a:not(.home-card):not(.bento-card):not(.pj-github) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+html[data-underline] .home-card h3,
+html[data-underline] .bento-title,
+html[data-underline] .row-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* reduce motion: same as the system setting, plus the tools strip stops sliding */
+html[data-motion] *,
+html[data-motion] *::before,
+html[data-motion] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+html[data-motion] .drivers-track {
+    width: auto;
+}
+
+html[data-motion] .drivers-window {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+html[data-motion] .drivers-list {
+    flex-wrap: wrap;
+}
+
+html[data-motion] .drivers-list.is-copy {
+    display: none;
+}

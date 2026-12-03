@@ -7,10 +7,10 @@ const COPIES = [false, true];
 export default function DailyDrivers() {
     return (
         <div className="drivers">
-            <div className="drivers-label">
+            <a className="drivers-label" href="#skills">
                 <p className="drivers-kicker">Daily drivers</p>
                 <h2>Tools I work with</h2>
-            </div>
+            </a>
             <div className="drivers-window">
                 <div className="drivers-track">
                     {COPIES.map((isCopy) => (

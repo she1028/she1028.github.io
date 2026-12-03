@@ -8,6 +8,7 @@ import Navbar from './components/Navbar';
 import Particles from './components/Particles';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
+import { useAccessibility } from './hooks/useAccessibility';
 import { usePage, type PageId } from './hooks/usePage';
 import { useReveal } from './hooks/useReveal';
 
@@ -22,6 +23,7 @@ const PAGES: Record<PageId, ComponentType> = {
 
 export default function App() {
     const page = usePage();
+    const { reduceMotion } = useAccessibility();
     useReveal(page);
     const main = useRef<HTMLElement>(null);
 
@@ -37,31 +39,32 @@ export default function App() {
             <div className="bg-particles" aria-hidden="true">
                 <Particles
                     particleColors={['#ffffff', '#ffffff', '#ffffff']}
-                    particleCount={270}
-                    particleSpread={12.5}
-                    speed={0.05}
-                    particleBaseSize={100}
+                    particleCount={90}
+                    particleSpread={10.5}
+                    speed={0.08}
+                    particleBaseSize={55}
                     glow={0.5}
                     twinkle={0.3}
-                    moveParticlesOnHover
+                    moveParticlesOnHover={false}
                     hoverEffect="repel"
-                    sizeRandomness={0.25}
+                    sizeRandomness={0.75}
                     shape="circle"
                     depthOfField={0}
                     connections={false}
                     connectionDistance={110}
-                    particleHoverFactor={0.55}
-                    hoverRadius={100}
+                    particleHoverFactor={1}
+                    hoverRadius={75}
                     drift="up"
-                    driftSpeed={1}
+                    driftSpeed={0.3}
                     alphaParticles={false}
                     disableRotation={false}
-                    cameraDistance={20}
+                    cameraDistance={12}
                     variation={0}
                     opacity={1}
-                    clickBurst={false}
-                    intro={false}
+                    clickBurst
+                    intro
                     lightMode={false}
+                    paused={reduceMotion}
                 />
             </div>
 
