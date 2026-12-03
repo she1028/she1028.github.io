@@ -16,6 +16,7 @@ export const TOOLS: Tool[] = [
     { name: 'Kotlin', logo: 'kotlin' },
     { name: 'Firebase', logo: 'firebase' },
     { name: 'Supabase', logo: 'supabase' },
+    { name: 'Vercel', logo: 'vercel' },
     { name: 'Bootstrap', logo: 'bootstrap' },
     { name: 'Canva', logo: 'canva' },
     { name: 'Blender', logo: 'blender' },

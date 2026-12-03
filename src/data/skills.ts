@@ -18,9 +18,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
         id: 'front',
         title: 'Front-End',
         icon: 'window',
-        skills: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'Tailwind CSS', 'Responsive Web Design', 'Chart.js'],
+        skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React.js', 'Bootstrap', 'Tailwind CSS', 'Responsive Web Design', 'Chart.js'],
         note: 'Where I spend most of my time: responsive layouts, components and charts.',
-        logos: { Bootstrap: 'bootstrap' },
+        logos: { TypeScript: 'typescript', 'React.js': 'react', Bootstrap: 'bootstrap' },
     },
     {
         id: 'mobile',
@@ -34,7 +34,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         id: 'backend',
         title: 'Back-End & Databases',
         icon: 'database',
-        skills: ['Firebase Auth', 'Cloud Firestore', 'Firebase Storage', 'Cloud Functions', 'Supabase', 'PostgreSQL (RLS)', 'REST APIs'],
+        skills: ['Firebase Auth', 'Cloud Firestore', 'Firebase Storage', 'Cloud Functions', 'Supabase', 'PostgreSQL (RLS)', 'REST APIs', 'Vercel'],
         note: 'Firebase powers MaizeNex. Supabase with Row Level Security powers Curra.',
         logos: {
             'Firebase Auth': 'firebase',
@@ -43,6 +43,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
             'Cloud Functions': 'firebase',
             Supabase: 'supabase',
             'PostgreSQL (RLS)': 'supabase',
+            Vercel: 'vercel',
         },
     },
     {
