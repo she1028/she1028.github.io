@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { PROJECTS, type ProjectId } from '../data/projects';
 import CreativeGallery from './CreativeGallery';
 import LogoTiles from './LogoTiles';
-import ProjectDialog from './ProjectDialog';
 import ReelCard from './ReelCard';
 import ShotScroller from './ShotScroller';
 import { asset } from '../asset';
@@ -18,7 +17,7 @@ const MAIZE_PHONES = ['maizenex-home', 'maizenex', 'maizenex-results'];
 const FILTERS = [
     {
         id: 'web', label: 'Web & Mobile', icon: 'window-stack',
-        intro: 'Web and mobile apps, from my capstone to my first websites. Open a card to see the details.',
+        intro: 'Web and mobile apps, from my capstone to my first websites. Open a card to read its case study.',
     },
     { id: 'creative', label: '3D & Creative', icon: 'badge-3d', intro: '3D renders, animations, and other creative work.' },
 ] as const;
@@ -26,13 +25,11 @@ const FILTERS = [
 type FilterId = (typeof FILTERS)[number]['id'];
 
 export default function Projects() {
-    const [openId, setOpenId] = useState<ProjectId | null>(null);
     const [filter, setFilter] = useState<FilterId>('web');
     const active = FILTERS.find((f) => f.id === filter)!;
 
     const hit = (id: ProjectId, name: string) => (
-        <button className="bento-hit" type="button" aria-label={`Open ${name} details`}
-            onClick={() => setOpenId(id)}></button>
+        <a className="bento-hit" href={'#projects/' + id} aria-label={`Open ${name} case study`}></a>
     );
 
     return (
@@ -58,9 +55,8 @@ export default function Projects() {
                         <div className="pj-grid">
                             <article className="bento-card pj-maize">
                                 <div className="bento-text">
-                                    <LogoTiles logos={['kotlin', 'firebase', 'androidstudio']} />
-                                    <p className="bento-kicker">Android app · Capstone</p>
                                     <h3 className="bento-title">MaizeNex</h3>
+                                    <p className="bento-kicker">Android app · Capstone</p>
                                     <p className="bento-desc">Detects nitrogen, phosphorus, and potassium deficiencies
                                         from a photo of a corn leaf, then recommends fertilizers.</p>
                                 </div>
@@ -75,9 +71,8 @@ export default function Projects() {
 
                             <article className="bento-card pj-col">
                                 <div className="bento-text">
-                                    <LogoTiles logos={['bootstrap', 'figma']} />
-                                    <p className="bento-kicker">Catering booking site</p>
                                     <h3 className="bento-title">YMZM Catering</h3>
+                                    <p className="bento-kicker">Catering booking site</p>
                                     <p className="bento-desc">I designed the booking flow and built the front end,
                                         from packages to a confirmed reservation.</p>
                                 </div>
@@ -91,8 +86,8 @@ export default function Projects() {
                                         <img className={p.thumb ? 'row-thumb ' + p.thumb : 'row-thumb'}
                                             src={asset(`img/projects/${p.img}.jpg`)} alt="" loading="lazy" />
                                         <div className="row-text">
-                                            <p className="bento-kicker">Early project</p>
                                             <h3 className="row-title">{p.title}</h3>
+                                            <p className="bento-kicker">Early project</p>
                                             <p className="row-desc">{p.desc}</p>
                                         </div>
                                         <span className="row-arrow"><i className="bi bi-arrow-up-right"></i></span>
@@ -103,14 +98,10 @@ export default function Projects() {
 
                             <article className="bento-card pj-wide">
                                 <div className="bento-text">
-                                    <LogoTiles logos={['supabase', 'bootstrap']} />
-                                    <p className="bento-kicker">Full-stack web app</p>
                                     <h3 className="bento-title">Curra</h3>
+                                    <p className="bento-kicker">Full-stack web app</p>
                                     <p className="bento-desc">A personal finance tracker with dashboards, budgets, and
                                         shared savings goals.</p>
-                                    <div className="bento-chips">
-                                        <span>Chart.js</span><span>Supabase</span><span>Row Level Security</span>
-                                    </div>
                                 </div>
                                 <ShotScroller position="scroller-side" shots={PROJECTS.curra.gallery} fill />
                                 {hit('curra', 'Curra')}
@@ -120,8 +111,8 @@ export default function Projects() {
                                 rel="noopener">
                                 <div className="bento-text">
                                     <LogoTiles logos={['github', 'git', 'vscode']} />
+                                    <h3 className="bento-title mt-3">More on GitHub</h3>
                                     <p className="bento-kicker">Repos</p>
-                                    <h3 className="bento-title">More on GitHub</h3>
                                     <p className="bento-desc">Code for my school and personal projects.</p>
                                 </div>
                                 <span className="pj-handle">
@@ -130,13 +121,11 @@ export default function Projects() {
                                 </span>
                             </a>
 
-                            <ReelCard onOpen={setOpenId} />
+                            <ReelCard />
                         </div>
                     )}
                 </div>
             </div>
-
-            <ProjectDialog id={openId} onClose={() => setOpenId(null)} />
         </section>
     );
 }

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ComponentType } from 'react';
 import About from './components/About';
+import CaseStudy from './components/CaseStudy';
 import Contact from './components/Contact';
 import CursorRing from './components/CursorRing';
 import Hero from './components/Hero';
@@ -9,7 +10,7 @@ import Particles from './components/Particles';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
 import { useAccessibility } from './hooks/useAccessibility';
-import { usePage, type PageId } from './hooks/usePage';
+import { useCaseId, usePage, type PageId } from './hooks/usePage';
 import { useReveal } from './hooks/useReveal';
 
 const PAGES: Record<PageId, ComponentType> = {
@@ -23,6 +24,7 @@ const PAGES: Record<PageId, ComponentType> = {
 
 export default function App() {
     const page = usePage();
+    const caseId = useCaseId();
     const { reduceMotion } = useAccessibility();
     useReveal(page);
     const main = useRef<HTMLElement>(null);
@@ -32,7 +34,7 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'instant' });
         main.current?.scrollTo({ top: 0, behavior: 'instant' });
         main.current?.focus({ preventScroll: true });
-    }, [page]);
+    }, [page, caseId]);
 
     return (
         <>
@@ -73,10 +75,15 @@ export default function App() {
             {/* hidden pages stay mounted so they keep their state */}
             <main ref={main} tabIndex={-1}>
                 {Object.entries(PAGES).map(([id, Section]) => (
-                    <div className="page" key={id} hidden={id !== page}>
+                    <div className="page" key={id} hidden={id !== page || caseId !== null}>
                         <Section />
                     </div>
                 ))}
+                {caseId && (
+                    <div className="page" key={'case-' + caseId}>
+                        <CaseStudy id={caseId} />
+                    </div>
+                )}
             </main>
 
             <CursorRing />

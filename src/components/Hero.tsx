@@ -11,9 +11,10 @@ export default function Hero() {
                         <p className="home-sub">I'm Shella May, a 4th-year IT student who designs and builds responsive
                             web and mobile apps.</p>
                     </div>
-                    <a href="#contact" className="home-contact">
-                        <i className="bi bi-chat-fill" aria-hidden="true"></i> Contact Me
-                    </a>
+                    {/* off for now, the file is public/resume/Shella_May_Cuenca_Resume_.pdf */}
+                    <button type="button" className="home-contact" disabled>
+                        <i className="bi bi-download" aria-hidden="true"></i> Download Resume
+                    </button>
                 </div>
 
                 <DailyDrivers />

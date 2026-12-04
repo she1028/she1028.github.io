@@ -20,7 +20,6 @@ export interface Project {
     points: string[];
     tags: string[];
     links: ProjectLink[];
-    showcase?: boolean;
     note?: string;
     gallery?: Shot[];
     img?: string;
@@ -40,7 +39,6 @@ const projects = {
             "Merged and tested teammates' feature branches over 8 integration rounds while keeping the build, tests, and lint passing"
         ],
         tags: ['Kotlin', 'XML', 'Firebase', 'TensorFlow Lite', 'CameraX', 'ML Kit', 'Android Studio'],
-        showcase: true,
         note: 'Capstone code is private (team project).',
         links: []
     },

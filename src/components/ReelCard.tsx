@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ProjectId } from '../data/projects';
 import { reflow } from '../motion';
-import LogoTiles from './LogoTiles';
 import { asset } from '../asset';
 
 const ITEMS: { id: ProjectId; name: string; img: string }[] = [
@@ -9,7 +8,7 @@ const ITEMS: { id: ProjectId; name: string; img: string }[] = [
     { id: 'recimeals', name: 'ReciMeals', img: asset('img/projects/recimeals.jpg') },
 ];
 
-export default function ReelCard({ onOpen }: { onOpen: (id: ProjectId) => void }) {
+export default function ReelCard() {
     const [front, setFront] = useState(0);
     const reel = useRef<HTMLDivElement>(null);
     const current = ITEMS[front];
@@ -26,9 +25,8 @@ export default function ReelCard({ onOpen }: { onOpen: (id: ProjectId) => void }
     return (
         <article className="bento-card pj-reel reel-card-wrap">
             <div className="bento-text">
-                <LogoTiles logos={['bootstrap', 'vscode']} />
-                <p className="bento-kicker">Websites</p>
                 <h3 className="bento-title">Travel &amp; recipe sites</h3>
+                <p className="bento-kicker">Websites</p>
                 <p className="bento-desc"><span className="reel-name">{current.name}</span> is in front. Spin the reel to
                     switch.</p>
                 <button className="reel-spin" type="button" onClick={spin}>
@@ -43,8 +41,7 @@ export default function ReelCard({ onOpen }: { onOpen: (id: ProjectId) => void }
                     </div>
                 ))}
             </div>
-            <button className="bento-hit" type="button" aria-label={`Open ${current.name} details`}
-                onClick={() => onOpen(current.id)}></button>
+            <a className="bento-hit" href={'#projects/' + current.id} aria-label={`Open ${current.name} case study`}></a>
         </article>
     );
 }

@@ -21,12 +21,6 @@ const NAV_GROUPS: PageId[][] = [
     ['contact'],
 ];
 
-const SOCIALS = [
-    { label: 'GitHub', icon: 'github', href: 'https://github.com/she1028' },
-    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/shellamay-cuenca' },
-    { label: 'Email', icon: 'envelope', href: 'mailto:shellamaycuenca21@gmail.com' },
-];
-
 export default function Navbar() {
     const active = usePage();
     const panel = useRef<HTMLElement>(null);
@@ -63,14 +57,6 @@ export default function Navbar() {
                         </div>
                         <p className="sidebar-name">Shella May Cuenca</p>
                         <p className="sidebar-role">Front-End Developer · Open to OJT</p>
-                        <div className="social-row sidebar-social">
-                            {SOCIALS.map((social) => (
-                                <a href={social.href} target={social.href.startsWith('http') ? '_blank' : undefined}
-                                    rel="noopener" aria-label={social.label} key={social.label}>
-                                    <i className={'bi bi-' + social.icon}></i>
-                                </a>
-                            ))}
-                        </div>
                     </div>
 
                     <nav aria-label="Sections" className="sidebar-nav">
