@@ -11,17 +11,16 @@ export default function About() {
             <div className="container">
                 <div className="row g-5 align-items-center">
                     <div className="col-lg-6">
-                        <span className="eyebrow">About Me</span>
                         <h2 className="section-title">A student who learns by building</h2>
-                        <p className="lead-text mt-3">I'm a <strong>4th-year BS Information Technology</strong> student at
-                            the <strong>Polytechnic University of the Philippines – Santo Tomas</strong> and
-                            a <strong>President's Lister</strong> (GWA 1.18). I enjoy the whole path from a Figma design
-                            to a working, responsive app.</p>
-                        <p className="lead-text">For our capstone, MaizeNex, I designed and built the screens of an Android
-                            app that uses on-device machine learning to spot nutrient deficiencies in corn, and I
-                            handled merging my teammates' work into each release. I've also built Curra, a full-stack
-                            finance tracker on Supabase, and the front end of a catering booking site. Next, I'm
-                            deepening my JavaScript and learning React.</p>
+                        <p className="lead-text mt-3">I'm a <strong>4th-year Information Technology student</strong> at
+                            the <strong>Polytechnic University of the Philippines – Santo Tomas</strong>, with a focus
+                            on designing and developing responsive, user-centered interfaces for web and mobile.</p>
+                        <p className="lead-text">While front-end development is my strength, I also have experience with
+                            databases, authentication and cloud services, which helps me understand how a product works
+                            from the screen to the data behind it.</p>
+                        <p className="lead-text">Through academic and personal projects, I've learned to take an idea
+                            from planning and design to a working product. I'm eager to bring that experience to an
+                            internship, learn from a professional team and build solutions that make a difference.</p>
                     </div>
                     <div className="col-lg-6">
                         <div className="row g-3">

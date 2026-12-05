@@ -1,5 +1,4 @@
 import { CERTIFICATES } from '../data/journey';
-import { MOMENTS } from '../data/moments';
 import { PROJECTS } from '../data/projects';
 import ShotScroller from './ShotScroller';
 
@@ -20,24 +19,21 @@ export default function HomeCards() {
             <div className="home-grid">
                 <a className="home-card home-card-wide" href="#projects">
                     <CardHead icon="folder2-open" title="Projects"
-                        desc="Android, web and full-stack apps, from a corn-leaf scanner to a personal finance tracker." />
+                        desc="From interface design to working applications." />
                     <ShotScroller position="scroller-home" shots={PROJECTS.curra.gallery}
                         caption="Featuring Curra, a financial tracker web application" />
                 </a>
 
                 <a className="home-card home-card-span2" href="#journey">
-                    <CardHead icon="trophy" title="Journey" desc="Moments and certificates." />
+                    <CardHead icon="trophy" title="Journey" />
                     <ul className="home-awards">
                         {CERTIFICATES.map((cert) => (
                             <li key={cert.title}>
                                 <strong>{cert.title}</strong>
-                                <span>{cert.org}</span>
+                                <span>{cert.date.split(' ').pop()}</span>
                             </li>
                         ))}
                     </ul>
-                    <p className="home-moments">
-                        <i className="bi bi-geo-alt" aria-hidden="true"></i> {MOMENTS.map((m) => m.title).join(' · ')}
-                    </p>
                 </a>
 
                 <a className="home-card" href="#contact">

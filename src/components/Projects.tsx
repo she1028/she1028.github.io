@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { PROJECTS, type ProjectId } from '../data/projects';
 import CreativeGallery from './CreativeGallery';
-import LogoTiles from './LogoTiles';
 import ReelCard from './ReelCard';
 import ShotScroller from './ShotScroller';
 import { asset } from '../asset';
 
-const EARLY: { id: ProjectId; title: string; desc: string; img: string; thumb?: string }[] = [
-    { id: 'renaissance', title: 'Renaissance Gallery', desc: 'Paintings and sculptures', img: 'renaissance' },
+const EARLY: { id: ProjectId; title: string; desc: string; img: string; kicker?: string; thumb?: string }[] = [
+    { id: 'elnido', title: 'El Nido, Palawan', desc: 'Tour packages and guides', img: 'elnido', kicker: 'Travel website' },
     { id: 'ipad', title: 'iPad Air Product Page', desc: 'Landing page with hero video', img: 'ipad-air' },
     { id: 'calculator', title: 'Calculator', desc: 'With calculation history', img: 'calculator', thumb: 'thumb-light' },
 ];
@@ -26,7 +25,8 @@ type FilterId = (typeof FILTERS)[number]['id'];
 
 export default function Projects() {
     const [filter, setFilter] = useState<FilterId>('web');
-    const active = FILTERS.find((f) => f.id === filter)!;
+    // restore with the page-sub line below
+    // const active = FILTERS.find((f) => f.id === filter)!;
 
     const hit = (id: ProjectId, name: string) => (
         <a className="bento-hit" href={'#projects/' + id} aria-label={`Open ${name} case study`}></a>
@@ -38,7 +38,7 @@ export default function Projects() {
                 <header className="page-head">
                     <div>
                         <h2 className="page-title">Things I've built.</h2>
-                        <p className="page-sub">{active.intro}</p>
+                        {/* <p className="page-sub">{active.intro}</p> */}
                     </div>
                     <div className="pj-filter" role="group" aria-label="Filter projects">
                         {FILTERS.map((f) => (
@@ -55,10 +55,9 @@ export default function Projects() {
                         <div className="pj-grid">
                             <article className="bento-card pj-maize">
                                 <div className="bento-text">
-                                    <h3 className="bento-title">MaizeNex</h3>
-                                    <p className="bento-kicker">Android app · Capstone</p>
-                                    <p className="bento-desc">Detects nitrogen, phosphorus, and potassium deficiencies
-                                        from a photo of a corn leaf, then recommends fertilizers.</p>
+                                    <h3 className="bento-title">MaizeNex · Capstone</h3>
+                                    {/* <p className="bento-kicker">Android app · Capstone</p> */}
+                                    <p className="bento-desc">A mobile decision support system designed to support corn farmers</p>
                                 </div>
                                 <div className="pj-phones">
                                     {MAIZE_PHONES.map((img) => (
@@ -71,7 +70,7 @@ export default function Projects() {
 
                             <article className="bento-card pj-col">
                                 <div className="bento-text">
-                                    <h3 className="bento-title">YMZM Catering</h3>
+                                    <h3 className="bento-title">YMZM · Full Stack</h3>
                                     <p className="bento-kicker">Catering booking site</p>
                                     <p className="bento-desc">I designed the booking flow and built the front end,
                                         from packages to a confirmed reservation.</p>
@@ -87,7 +86,7 @@ export default function Projects() {
                                             src={asset(`img/projects/${p.img}.jpg`)} alt="" loading="lazy" />
                                         <div className="row-text">
                                             <h3 className="row-title">{p.title}</h3>
-                                            <p className="bento-kicker">Early project</p>
+                                            <p className="bento-kicker">{p.kicker ?? 'Early project'}</p>
                                             <p className="row-desc">{p.desc}</p>
                                         </div>
                                         <span className="row-arrow"><i className="bi bi-arrow-up-right"></i></span>
@@ -98,28 +97,13 @@ export default function Projects() {
 
                             <article className="bento-card pj-wide">
                                 <div className="bento-text">
-                                    <h3 className="bento-title">Curra</h3>
-                                    <p className="bento-kicker">Full-stack web app</p>
-                                    <p className="bento-desc">A personal finance tracker with dashboards, budgets, and
-                                        shared savings goals.</p>
+                                    <h3 className="bento-title">Curra · Full Stack</h3>
+                                    {/* <p className="bento-kicker">Full-stack web app</p> */}
+                                    <p className="bento-desc">Personal project finance tracker</p>
                                 </div>
                                 <ShotScroller position="scroller-side" shots={PROJECTS.curra.gallery} fill />
                                 {hit('curra', 'Curra')}
                             </article>
-
-                            <a className="bento-card pj-github" href="https://github.com/she1028" target="_blank"
-                                rel="noopener">
-                                <div className="bento-text">
-                                    <LogoTiles logos={['github', 'git', 'vscode']} />
-                                    <h3 className="bento-title mt-3">More on GitHub</h3>
-                                    <p className="bento-kicker">Repos</p>
-                                    <p className="bento-desc">Code for my school and personal projects.</p>
-                                </div>
-                                <span className="pj-handle">
-                                    @she1028
-                                    <i className="bi bi-arrow-up-right" aria-hidden="true"></i>
-                                </span>
-                            </a>
 
                             <ReelCard />
                         </div>

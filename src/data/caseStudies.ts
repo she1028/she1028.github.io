@@ -37,6 +37,21 @@ const cover = (id: ProjectId): Screen[] => {
     return [{ tab: title, src: img!, alt: alt!, caption: title }];
 };
 
+const curraScreen = (tab: string, file: string, caption: string, alt: string): Screen =>
+    ({ tab, src: asset(`img/projects/${file}`), caption, alt });
+
+// the front page stays first, ahead of any newer screenshots
+const front = (id: ProjectId): Screen => ({ ...cover(id)[0], tab: 'Home', caption: 'Front page' });
+
+const curraScreens: Screen[] = [
+    gallery('curra', ['Home'])[0],
+    curraScreen('Log in', 'curra-login.png', 'Log in to your account', 'Curra log in page with email and password fields'),
+    curraScreen('Dashboard', 'curra-dashboard-v2.png', 'Dashboard: savings, expenses, income, and money flow', 'Curra dashboard with savings, expenses, and income cards above a money flow chart'),
+    curraScreen('Income', 'curra-income.webp', 'Income: add money in and review past entries', 'Curra income page with an add income form and a list of entries'),
+    curraScreen('Savings', 'curra-savings-v2.png', 'Savings: add to savings and see how it grew', 'Curra savings page with totals, an add to savings form, and a monthly chart'),
+    ...gallery('curra', ['Home', 'Expenses', 'Shared', 'Currency']).slice(1),
+];
+
 export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
     maizenex: {
         name: 'MaizeNex',
@@ -111,7 +126,7 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         ],
         result: 'A live, responsive web app with dashboards, reports with PDF export, shared savings, and light and dark themes.',
         shape: 'wide',
-        screens: gallery('curra', ['Dashboard', 'Expenses', 'Shared savings', 'Currency']),
+        screens: curraScreens,
         reflection: {
             learned: 'Security rules belong in the database, not only in the page. Planning the tables early made later features easier to add.',
             next: 'Ask a few people to use it for a month and simplify the screens they find confusing.',
@@ -143,7 +158,7 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         approach: ['I put a photo gallery, tour packages you can filter by tour type, guides to the top spots, and an embedded Google Map on one site.'],
         result: 'A live travel website built with HTML, CSS, Bootstrap, and JavaScript.',
         shape: 'wide',
-        screens: cover('elnido'),
+        screens: [front('elnido'), ...gallery('elnido', ['Packages', 'Top spots', 'Explore', 'Location'])],
         reflection: {
             learned: 'Good photos and simple filters help people decide faster.',
             next: 'Make the images load faster on slow connections.',
@@ -158,7 +173,7 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         approach: ['I grouped recipes into breakfast, lunch and dinner, and dessert, added a recipe search page, and made a page for each recipe.'],
         result: 'A live recipe website that uses an API for its recipe features.',
         shape: 'wide',
-        screens: cover('recimeals'),
+        screens: [front('recimeals'), ...gallery('recimeals', ['About', 'Categories', 'Search', 'Recipe'])],
         reflection: {
             learned: 'Working with an API means planning for loading and for results that come back empty.',
             next: 'Let visitors save their favorite recipes.',

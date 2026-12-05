@@ -4,7 +4,7 @@ import { reflow } from '../motion';
 import { asset } from '../asset';
 
 const ITEMS: { id: ProjectId; name: string; img: string }[] = [
-    { id: 'elnido', name: 'El Nido', img: asset('img/projects/elnido.jpg') },
+    { id: 'renaissance', name: 'Renaissance Gallery', img: asset('img/projects/renaissance.jpg') },
     { id: 'recimeals', name: 'ReciMeals', img: asset('img/projects/recimeals.jpg') },
 ];
 
@@ -25,8 +25,7 @@ export default function ReelCard() {
     return (
         <article className="bento-card pj-reel reel-card-wrap">
             <div className="bento-text">
-                <h3 className="bento-title">Travel &amp; recipe sites</h3>
-                <p className="bento-kicker">Websites</p>
+                <h3 className="bento-title">API integration websites</h3>
                 <p className="bento-desc"><span className="reel-name">{current.name}</span> is in front. Spin the reel to
                     switch.</p>
                 <button className="reel-spin" type="button" onClick={spin}>

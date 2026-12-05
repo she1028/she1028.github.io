@@ -41,14 +41,13 @@ function Chips({ g }: { g: SkillGroup }) {
     );
 }
 
-// chips with an optional note under them
+// one card of skill chips
 function GroupCard({ id }: { id: string }) {
     const g = group(id);
     return (
         <section className={'bento-card sk-card sk-' + id} aria-label={g.title}>
             <CardHead g={g} />
             <Chips g={g} />
-            {g.note && <p className="sk-note">{g.note}</p>}
         </section>
     );
 }

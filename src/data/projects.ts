@@ -87,6 +87,12 @@ const projects = {
         points: [],
         tags: ['HTML', 'CSS', 'Bootstrap', 'JavaScript'],
         img: asset('img/projects/elnido.jpg'), alt: 'El Nido website hero',
+        gallery: [
+            { src: asset('img/projects/elnido-packages.png'), caption: 'Tour packages you can filter by tour type', alt: 'El Nido tour packages list with filter buttons and prices per person' },
+            { src: asset('img/projects/elnido-spots.webp'), caption: 'Top spots: overview, activities, and location', alt: 'El Nido top spots page showing Big Lagoon with its activities and address' },
+            { src: asset('img/projects/elnido-explore.webp'), caption: 'Explore more places in the Philippines', alt: 'Explore More section with Hundred Islands, Baguio, Tagaytay, and Banaue cards' },
+            { src: asset('img/projects/elnido-map.png'), caption: 'Location map with an embedded Google Map', alt: 'Location Map section with an embedded Google Map of El Nido, Palawan' }
+        ],
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/ElNido/', icon: 'box-arrow-up-right' },
             { label: 'View code', href: 'https://github.com/she1028/ElNido', icon: 'github' }
@@ -100,6 +106,12 @@ const projects = {
         points: [],
         tags: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'API Integration'],
         img: asset('img/projects/recimeals.jpg'), alt: 'ReciMeals website hero',
+        gallery: [
+            { src: asset('img/projects/recimeals-about.png'), caption: 'About: recipes grouped by meal', alt: 'ReciMeals about section with Breakfast, Lunch and Dinner, and Desserts and Snacks boxes' },
+            { src: asset('img/projects/recimeals-categories.webp'), caption: 'Food categories in a photo strip', alt: 'ReciMeals food categories strip with one dish highlighted in color' },
+            { src: asset('img/projects/recimeals-search.webp'), caption: 'Search by category or meal name', alt: 'ReciMeals search results for cake showing four recipe cards' },
+            { src: asset('img/projects/recimeals-recipe.webp'), caption: 'Recipe page with instructions and ingredients', alt: 'ReciMeals apple cake recipe page with category, area, instructions, and ingredients' }
+        ],
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/ReciMeals/', icon: 'box-arrow-up-right' },
             { label: 'View code', href: 'https://github.com/she1028/ReciMeals', icon: 'github' }

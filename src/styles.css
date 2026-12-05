@@ -672,21 +672,16 @@
 
  .home-awards {
      list-style: none;
-     margin: 0;
+     margin: 14px 0 0;
      padding: 0;
  }
 
  .home-awards li {
-     padding: 4px 0;
+     display: flex;
+     justify-content: space-between;
+     gap: 12px;
+     padding: 10px 0;
      border-top: 1px solid var(--border);
- }
-
- .home-moments {
-     margin: 0;
-     padding-top: 6px;
-     border-top: 1px solid var(--border);
-     font-size: 12px;
-     color: var(--text-soft);
  }
 
  .home-awards strong,
@@ -971,8 +966,8 @@
      display: flex;
      align-items: center;
      justify-content: center;
-     color: #000;
-     background: #fff;
+     color: #14031a;
+     background: var(--grad);
      font-size: 18px;
      flex-shrink: 0;
  }
@@ -1338,19 +1333,20 @@
      }
 
      .pj-maize,
-     .pj-wide {
+     .pj-wide,
+     .pj-reel {
          grid-column: span 2;
      }
  }
 
  @container pj (min-width: 740px) {
-     /* GitHub's column is the slim one, YMZM's is wider than the early projects */
+     /* YMZM's column is wider than the early projects */
      .pj-grid {
          grid-template-columns: 1fr 1fr 0.9fr 1.4fr 1.15fr;
      }
 
-     .pj-maize { grid-column: span 3; }
-     .pj-reel,
+     .pj-maize,
+     .pj-reel { grid-column: span 3; }
      .pj-wide { grid-column: span 2; }
  }
 
@@ -2987,6 +2983,9 @@ main > .page:has(> .case):not([hidden]) {
     position: sticky;
     top: 0;
     z-index: 1;
+    /* room above the heading once pinned, the margin keeps the page gap the same */
+    margin-top: -40px;
+    padding: 64px 0 24px;
     background: var(--bg);
 }
 
@@ -3049,6 +3048,17 @@ main > .page:has(> .case):not([hidden]) {
     box-shadow: 0 0 0 4px rgba(196, 143, 193, 0.25), 0 0 16px 4px rgba(196, 143, 193, 0.8);
 }
 
+/* six or more points on a phone: only the current one keeps its label */
+@media (max-width: 575.98px) {
+    .cs-line:has(button:nth-of-type(6)) button {
+        white-space: nowrap;
+    }
+
+    .cs-line:has(button:nth-of-type(6)) button:not(.is-current) {
+        color: transparent;
+    }
+}
+
 .cs-screen {
     position: relative;
     display: block;
@@ -3065,9 +3075,16 @@ main > .page:has(> .case):not([hidden]) {
     aspect-ratio: 1600 / 725;
 }
 
+/* shrinks on short screens so the whole pinned block fits */
+.is-pinned .cs-screen.is-wide {
+    width: min(100%, max(280px, calc((100dvh - 280px) * 1600 / 725)));
+    align-self: center;
+    flex-shrink: 0;
+}
+
 /* sized from the window height so the pinned block always fits */
 .cs-screen.is-phone {
-    width: clamp(150px, calc((100dvh - 270px) * 0.45), 250px);
+    width: clamp(150px, calc((100dvh - 310px) * 0.45), 250px);
     aspect-ratio: 9 / 20;
     flex-shrink: 0;
     align-self: center;
