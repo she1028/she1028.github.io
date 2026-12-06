@@ -40,6 +40,9 @@ const cover = (id: ProjectId): Screen[] => {
 const curraScreen = (tab: string, file: string, caption: string, alt: string): Screen =>
     ({ tab, src: asset(`img/projects/${file}`), caption, alt });
 
+const webScreen = (tab: string, file: string, caption: string, alt: string): Screen =>
+    ({ tab, src: asset(`img/projects/${file}`), caption, alt });
+
 // the front page stays first, ahead of any newer screenshots
 const front = (id: ProjectId): Screen => ({ ...cover(id)[0], tab: 'Home', caption: 'Front page' });
 
@@ -188,7 +191,12 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         approach: ['I kept the artwork details in a JavaScript data file that the page loads from.'],
         result: 'A live gallery site, one of my early projects.',
         shape: 'wide',
-        screens: cover('renaissance'),
+        screens: [
+            webScreen('Home', 'renaissance-hero.webp', 'Front page with a featured painting', 'Renaissance Gallery front page with a headline and Saint George and the Dragon in a gold frame'),
+            webScreen('Paintings', 'renaissance-paintings.webp', 'On the wall: paintings in framed cards', 'Renaissance Gallery paintings section with four framed paintings and their titles'),
+            webScreen('Sculpture', 'renaissance-sculpture.webp', 'Sculpture: details for each work', 'Renaissance Gallery sculpture section with four framed sculptures, artists, dates, and materials'),
+            webScreen('The masters', 'renaissance-masters.webp', 'The masters and footer', 'Renaissance Gallery footer with a list of master artists and their years'),
+        ],
         reflection: {
             learned: 'Keeping content in a data file makes a page much easier to update.',
             next: 'Add filters by artist and type of work.',
@@ -203,7 +211,12 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         approach: ['I built it with a hero video, feature sections, and tech specs.'],
         result: 'A live landing page, one of my early projects.',
         shape: 'wide',
-        screens: cover('ipad'),
+        screens: [
+            webScreen('Hero', 'ipad-hero.webp', 'Hero with the product name and calls to action', 'iPad Air product page hero with a large title and Buy Now and Explore features buttons'),
+            webScreen('Specs', 'ipad-specs.webp', 'Key specs: display, chip, camera, storage', 'iPad Air product page showing an iPad above four key specs: display, M3 chip, camera, and storage'),
+            webScreen('Closer look', 'ipad-closer-look.webp', 'Take a closer look: models and display cards', 'iPad Air product page with Models and Liquid Retina Display cards'),
+            webScreen('Buy', 'ipad-cta.webp', 'Closing call to action and footer', 'iPad Air product page closing banner reading Find your iPad Air, above the footer'),
+        ],
         reflection: {
             learned: 'Spacing and large visuals do much of the work on a product page.',
             next: 'Check the video and layout on more screen sizes.',

@@ -10,7 +10,6 @@ export default function Contact() {
             <div className="container">
                 <div className="row g-5 align-items-center">
                     <div className="col-lg-6">
-                        <span className="eyebrow">Let's Connect</span>
                         <h2 className="section-title">Looking for an intern?</h2>
                         <p className="lead-text mt-3">I'm currently looking for an <strong>OJT / internship</strong> in
                             front-end or web development. If your team has an opening, or you just want to talk about my

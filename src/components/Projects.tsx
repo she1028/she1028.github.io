@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { PROJECTS, type ProjectId } from '../data/projects';
 import CreativeGallery from './CreativeGallery';
 import ReelCard from './ReelCard';
@@ -25,6 +25,21 @@ type FilterId = (typeof FILTERS)[number]['id'];
 
 export default function Projects() {
     const [filter, setFilter] = useState<FilterId>('web');
+    const group = useRef<HTMLDivElement>(null);
+    // the sliding pill follows the pressed button, so it needs that button's position and width
+    const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+
+    useLayoutEffect(() => {
+        const el = group.current!;
+        const place = () => {
+            const btn = el.querySelector<HTMLElement>('button[aria-pressed="true"]');
+            if (btn) setPill({ x: btn.offsetLeft, w: btn.offsetWidth });
+        };
+        place();
+        const watch = new ResizeObserver(place);
+        watch.observe(el);
+        return () => watch.disconnect();
+    }, [filter]);
     // restore with the page-sub line below
     // const active = FILTERS.find((f) => f.id === filter)!;
 
@@ -40,7 +55,12 @@ export default function Projects() {
                         <h2 className="page-title">Things I've built.</h2>
                         {/* <p className="page-sub">{active.intro}</p> */}
                     </div>
-                    <div className="pj-filter" role="group" aria-label="Filter projects">
+                    <div className={pill ? 'pj-filter has-pill' : 'pj-filter'} role="group" aria-label="Filter projects"
+                        ref={group}>
+                        {pill && (
+                            <span className="pj-pill" aria-hidden="true"
+                                style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}></span>
+                        )}
                         {FILTERS.map((f) => (
                             <button type="button" key={f.id} aria-pressed={filter === f.id}
                                 onClick={() => setFilter(f.id)}>
@@ -50,7 +70,7 @@ export default function Projects() {
                     </div>
                 </header>
 
-                <div className="bento-wrap pj-wrap">
+                <div className="bento-wrap pj-wrap" key={filter}>
                     {filter === 'creative' ? <CreativeGallery /> : (
                         <div className="pj-grid">
                             <article className="bento-card pj-maize">

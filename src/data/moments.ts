@@ -12,11 +12,15 @@ export const MOMENTS: Moment[] = [
     {
         title: 'Pick n Go Farm',
         place: 'Padre Garcia, Batangas',
+        date: '2026',
+        desc: 'Met the farm team to learn how they grow corn and the challenges they face, to guide the design of MaizeNex.',
         photos: ['pics/pic_n_go.jpg'],
     },
     {
         title: 'Department of Agriculture',
         place: 'Lipa City, Batangas',
+        date: '2026',
+        desc: 'Consulted the Corn Program staff for technical guidance on corn nutrient deficiencies.',
         photos: ['pics/DA.jpg'],
     },
 ];

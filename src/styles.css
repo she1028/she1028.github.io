@@ -1155,8 +1155,15 @@
      gap: 2px;
      padding: 14px;
      border-radius: 14px;
-     background: #1a2038;
-     border: 1px solid rgba(255, 255, 255, 0.08);
+     /* a light wash of the site's purple-pink */
+     background: linear-gradient(135deg, rgba(174, 107, 171, 0.26), rgba(142, 63, 140, 0.16)), #1a2038;
+     border: 1px solid rgba(196, 143, 193, 0.34);
+     transition: border-color 0.25s, background 0.25s;
+ }
+
+ .sk-tiles li:hover {
+     border-color: rgba(196, 143, 193, 0.6);
+     background: linear-gradient(135deg, rgba(174, 107, 171, 0.36), rgba(142, 63, 140, 0.24)), #1a2038;
  }
 
  .sk-tiles strong {
@@ -1200,6 +1207,7 @@
  }
 
  .pj-filter {
+     position: relative;
      display: flex;
      flex-shrink: 0;
      gap: 2px;
@@ -1224,7 +1232,7 @@
      font-weight: 700;
      letter-spacing: 0.08em;
      text-transform: uppercase;
-     transition: color 0.2s;
+     transition: color 0.3s;
  }
 
  .pj-filter button:hover {
@@ -1234,6 +1242,49 @@
  .pj-filter button[aria-pressed="true"] {
      background: var(--grad);
      color: #14031a;
+ }
+
+ /* the gradient pill slides between the two buttons instead of jumping */
+ .pj-pill {
+     position: absolute;
+     top: 3px;
+     bottom: 3px;
+     left: 0;
+     border-radius: 999px;
+     background: var(--grad);
+     transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.25, 1), width 0.4s cubic-bezier(0.3, 0.8, 0.25, 1);
+ }
+
+ .pj-filter.has-pill button {
+     position: relative;
+     z-index: 1;
+ }
+
+ .pj-filter.has-pill button[aria-pressed="true"] {
+     background: transparent;
+ }
+
+ /* the cards fade up when the list switches */
+ .pj-wrap {
+     animation: pj-switch 0.45s ease both;
+ }
+
+ @keyframes pj-switch {
+     from {
+         opacity: 0;
+         transform: translateY(14px);
+     }
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+     .pj-pill,
+     .pj-filter button {
+         transition: none;
+     }
+
+     .pj-wrap {
+         animation: none;
+     }
  }
 
  .pj-filter button:focus-visible {
@@ -1501,7 +1552,17 @@
      z-index: -1;
  }
 
- /* narrow reel cards get a smaller reel and a shorter button */
+ /* mid-width reel cards get a slightly smaller reel so it stays inside the card */
+@container reel (max-width: 580px) {
+    .pj-reel .reel {
+        right: calc(23% - 95px);
+        margin-top: -53px;
+        width: 190px;
+        height: 107px;
+    }
+}
+
+/* narrow reel cards get a smaller reel and a shorter button */
  @container reel (max-width: 440px) {
      .pj-reel .bento-text {
          max-width: 50%;
@@ -1513,10 +1574,10 @@
      }
 
      .pj-reel .reel {
-         right: 6px;
-         bottom: -36px;
-         width: 112px;
-         height: 165px;
+         right: calc(25% - 80px);
+         margin-top: -45px;
+         width: 160px;
+         height: 90px;
      }
 
      .pj-reel .reel-item {
@@ -1873,10 +1934,12 @@
  /* Websites reel: two fanned screenshots, "Spin" swaps the front one */
  .reel {
      position: absolute;
-     right: 18px;
-     bottom: -30px;
-     width: 160px;
-     height: 230px;
+     /* centered in the space to the right of the text (the text takes 54%) */
+     right: calc(23% - 125px);
+     top: 50%;
+     margin-top: -70px;
+     width: 250px;
+     height: 140px;
  }
 
  .reel-item {
@@ -1918,7 +1981,7 @@
      width: 100%;
      height: 100%;
      object-fit: cover;
-     object-position: left top;
+     object-position: center top;
  }
 
  .reel-spin {
@@ -1975,7 +2038,15 @@
      }
 
      .reel-card-wrap { padding-bottom: 200px; }
-     .reel { right: calc(50% - 90px); }
+     /* stacked cards: the reel sits centered below the text */
+     .pj-reel .reel {
+         right: calc(50% - 95px);
+         top: auto;
+         bottom: 28px;
+         margin-top: 0;
+         width: 190px;
+         height: 107px;
+     }
 
      .pj-wide {
          display: flex;
@@ -2413,7 +2484,11 @@
      content: "";
      position: absolute;
      inset: 0;
-     background: linear-gradient(to top, rgba(10, 14, 27, 0.92), rgba(10, 14, 27, 0.05) 65%);
+     background: linear-gradient(to top,
+         rgba(8, 11, 22, 0.96) 0%,
+         rgba(8, 11, 22, 0.88) 30%,
+         rgba(8, 11, 22, 0.5) 55%,
+         rgba(8, 11, 22, 0) 80%);
      pointer-events: none;
  }
 
@@ -2483,6 +2558,7 @@
 
  .moment-info > span {
      display: block;
+     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
  }
 
  .moment-meta {

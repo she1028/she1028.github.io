@@ -13,7 +13,6 @@ export default function Journey() {
         <section className="section" id="journey">
             <div className="container">
                 <div className="text-center">
-                    <span className="eyebrow">Journey</span>
                     <h2 className="section-title mb-4">Moments &amp; certificates</h2>
                 </div>
 
@@ -38,11 +37,6 @@ export default function Journey() {
                                     </span>
                                     <span className="moment-title">{m.title}</span>
                                     {m.desc && <span className="moment-desc">{m.desc}</span>}
-                                    {m.photos && (
-                                        <span className="moment-meta">
-                                            {m.photos.length} {m.photos.length === 1 ? 'photo' : 'photos'}
-                                        </span>
-                                    )}
                                 </span>
                             </button>
                         );
