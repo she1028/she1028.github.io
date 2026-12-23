@@ -8,7 +8,6 @@ const SECTIONS = [
     { id: 'cs-overview', label: 'Overview' },
     { id: 'cs-role', label: 'What I did' },
     { id: 'cs-screens', label: 'Screens' },
-    { id: 'cs-reflection', label: 'Reflection' },
 ];
 
 export default function CaseStudy({ id }: { id: ProjectId }) {
@@ -70,11 +69,6 @@ export default function CaseStudy({ id }: { id: ProjectId }) {
             <header className="cs-side">
                 <a className="cs-back" href="#projects"><i className="bi bi-arrow-left" aria-hidden="true"></i>All projects</a>
                 <h1 className="cs-title">{study.name}</h1>
-                <p className="cs-role">{project.role}</p>
-                <p className="cs-tagline">{study.tagline}</p>
-                <ul className="cs-tags" aria-label="Built with">
-                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
                 <nav className="cs-nav" aria-label="Case study sections">
                     {SECTIONS.map((s) => (
                         <button type="button" key={s.id} onClick={() => goTo(s.id)}
@@ -95,8 +89,13 @@ export default function CaseStudy({ id }: { id: ProjectId }) {
 
             <div className="cs-body">
                 <section id="cs-overview">
-                    <h2 className="cs-heading">Overview</h2>
+                    <h2 className="visually-hidden">Overview</h2>
+                    <p className="cs-role">{project.role}</p>
+                    <p className="cs-tagline">{study.tagline}</p>
                     {study.overview.map((text) => <p key={text}>{text}</p>)}
+                    <ul className="cs-tags" aria-label="Built with">
+                        {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                    </ul>
                 </section>
 
                 <section id="cs-role">
@@ -125,14 +124,6 @@ export default function CaseStudy({ id }: { id: ProjectId }) {
 
                 <section id="cs-screens">
                     <ProgressShowcase shape={study.shape} screens={study.screens} />
-                </section>
-
-                <section id="cs-reflection">
-                    <h2 className="cs-heading">Reflection <span className="cs-draft">Draft</span></h2>
-                    <h3>What I learned</h3>
-                    <p>{study.reflection.learned}</p>
-                    <h3>What I would improve next</h3>
-                    <p>{study.reflection.next}</p>
                 </section>
 
                 <a className="cs-next" href={next ? '#projects/' + next : '#projects'}>

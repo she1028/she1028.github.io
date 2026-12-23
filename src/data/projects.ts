@@ -30,10 +30,10 @@ const projects = {
     maizenex: {
         kind: 'Android app · Capstone project',
         title: 'MaizeNex: Corn Nutrient Deficiency Detector',
-        role: 'Front-End Developer & UI/UX Designer · Team project',
-        desc: 'An Android app that detects nitrogen, phosphorus, and potassium deficiencies from a photo of a corn leaf using an on-device TensorFlow Lite (MobileNetV3) model, then recommends matching fertilizers.',
+        role: 'Front-End & UI/UX Co-Designer, Back-End Support · Team project',
+        desc: 'A mobile decision support system for corn farmers in Padre Garcia, Batangas that detects nitrogen, phosphorus, and potassium deficiencies from leaf photos using an on-device TensorFlow Lite (MobileNetV3) model, classifies field severity, and recommends fertilizers based on Days of Planting (DAP).',
         points: [
-            'Designed and built 12 screens, including camera capture, results, a multi-sample field assessment with severity rating, scan history, weather, and a community feed',
+            'Co-designed and built 12 screens with a UX and front-end teammate, including camera capture, results with DAP-based fertilizer and plant-specific recommendations, a multi-sample field assessment with severity rating, scan history, weather, and a community feed',
             'Dark mode and English/Filipino language support',
             'Connected Firebase Auth, Firestore, and Storage, and sent weather requests through Cloud Functions so the API key never ships in the app',
             "Merged and tested teammates' feature branches over 8 integration rounds while keeping the build, tests, and lint passing"
@@ -62,14 +62,14 @@ const projects = {
         links: [{ label: 'Live site', href: 'https://she1028.github.io/Curra/', icon: 'box-arrow-up-right' }]
     },
     ymzm: {
-        kind: 'Catering booking site',
+        kind: 'Catering booking site · Team project',
         title: 'YMZM Catering & Event Rentals',
-        role: 'Front-End Developer & UI/UX Designer',
-        desc: 'The responsive front end of a catering booking and event rental website.',
+        role: 'Front-End & UI/UX Co-Designer · Team project',
+        desc: 'A team-built catering booking and event rental website where I co-designed the UX and built the responsive front end.',
         points: [
-            'Built the landing page, catering packages, food menu, rentals catalog, and sign-in/sign-up pages',
-            'Designed the booking flow, from choosing and customizing a package to requesting a quote and confirming a reservation',
-            'Automatic email confirmations and quotations for customers, plus an admin side where the catering head approves and manages bookings'
+            'Co-designed and built the landing page, catering packages, food menu, rentals catalog, and sign-in/sign-up pages with a UX and front-end teammate',
+            'Collaborated on the booking flow, from choosing and customizing a package to requesting a quote and confirming a reservation',
+            'Team-built automatic email confirmations and quotations for customers, plus an admin side where the catering head approves and manages bookings'
         ],
         tags: ['PHP', 'CSS3', 'JavaScript', 'Bootstrap', 'Email Integration', 'MySQL'],
         gallery: [
@@ -141,19 +141,6 @@ const projects = {
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/Apple_iPad_Air/', icon: 'box-arrow-up-right' },
             { label: 'View code', href: 'https://github.com/she1028/Apple_iPad_Air', icon: 'github' }
-        ]
-    },
-    calculator: {
-        kind: 'Early project',
-        title: 'Calculator',
-        role: 'Designer & Developer',
-        desc: 'A working calculator with basic operations, percent, delete, clear, and a calculation history.',
-        points: [],
-        tags: ['HTML', 'CSS', 'JavaScript'],
-        img: asset('img/projects/calculator.jpg'), alt: 'Calculator app',
-        links: [
-            { label: 'Live site', href: 'https://she1028.github.io/Calculator/', icon: 'box-arrow-up-right' },
-            { label: 'View code', href: 'https://github.com/she1028/Calculator', icon: 'github' }
         ]
     }
 } satisfies Record<string, Project>;

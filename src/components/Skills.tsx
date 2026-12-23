@@ -71,7 +71,22 @@ export default function Skills() {
                 <div className="sk-wrap">
                     <div className="sk-grid">
                         <GroupCard id="front" />
+                        <GroupCard id="backend" />
+                        <GroupCard id="tools" />
                         <GroupCard id="mobile" />
+                        <GroupCard id="ai" />
+
+                        <section className="bento-card sk-card sk-languages" aria-label={languages.title}>
+                            <CardHead g={languages} />
+                            <ul className="sk-tiles">
+                                {languages.skills.map((skill) => (
+                                    <li key={skill}>
+                                        <strong>{skill}</strong>
+                                        <span>{languages.details?.[skill]}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
 
                         <section className="bento-card sk-card sk-learning" aria-label="Learning now">
                             <CardHead g={{ title: 'Learning now', icon: 'lightning-charge-fill', skills: [] }}
@@ -83,21 +98,6 @@ export default function Skills() {
                                             <strong>{item.name}</strong>
                                             <span>{item.note}</span>
                                         </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
-
-                        <GroupCard id="backend" />
-                        <GroupCard id="ai" />
-
-                        <section className="bento-card sk-card sk-languages" aria-label={languages.title}>
-                            <CardHead g={languages} />
-                            <ul className="sk-tiles">
-                                {languages.skills.map((skill) => (
-                                    <li key={skill}>
-                                        <strong>{skill}</strong>
-                                        <span>{languages.details?.[skill]}</span>
                                     </li>
                                 ))}
                             </ul>

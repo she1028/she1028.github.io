@@ -3,9 +3,9 @@ import type { ProjectId } from '../data/projects';
 import { reflow } from '../motion';
 import { asset } from '../asset';
 
-const ITEMS: { id: ProjectId; name: string; img: string }[] = [
-    { id: 'renaissance', name: 'Renaissance Gallery', img: asset('img/projects/renaissance.jpg') },
-    { id: 'recimeals', name: 'ReciMeals', img: asset('img/projects/recimeals.jpg') },
+const ITEMS: { id: ProjectId; name: string; summary: string; img: string }[] = [
+    { id: 'renaissance', name: 'Renaissance Gallery', summary: 'Data-driven art gallery', img: asset('img/projects/renaissance.jpg') },
+    { id: 'recimeals', name: 'ReciMeals', summary: 'Recipe API search & meal guide', img: asset('img/projects/recimeals.jpg') },
 ];
 
 export default function ReelCard() {
@@ -13,23 +13,26 @@ export default function ReelCard() {
     const reel = useRef<HTMLDivElement>(null);
     const current = ITEMS[front];
 
-    const spin = () => {
-        // replay the toss animation on every click
+    const animate = () => {
+        // replay the toss animation whenever the front card changes
         const el = reel.current!;
         el.classList.remove('is-spinning');
         reflow(el);
         el.classList.add('is-spinning');
+    };
+
+    const spin = () => {
+        animate();
         setFront((i) => (i + 1) % ITEMS.length);
     };
 
     return (
         <article className="bento-card pj-reel reel-card-wrap">
             <div className="bento-text">
-                <h3 className="bento-title">API integration websites</h3>
-                <p className="bento-desc"><span className="reel-name">{current.name}</span> is in front. Spin the reel to
-                    switch.</p>
+                <h3 className="bento-title">Data &amp; API websites</h3>
+                <p className="bento-desc"><span className="reel-name">{current.name}</span> — {current.summary}.</p>
                 <button className="reel-spin" type="button" onClick={spin}>
-                    <i className="bi bi-arrow-repeat"></i>
+                    <i className="bi bi-arrow-repeat" aria-hidden="true"></i>
                     <span>Spin<span className="reel-spin-more"> the reel</span></span>
                 </button>
             </div>

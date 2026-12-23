@@ -8,7 +8,6 @@ import { asset } from '../asset';
 const EARLY: { id: ProjectId; title: string; desc: string; img: string; kicker?: string; thumb?: string }[] = [
     { id: 'elnido', title: 'El Nido, Palawan', desc: 'Tour packages and guides', img: 'elnido', kicker: 'Travel website' },
     { id: 'ipad', title: 'iPad Air Product Page', desc: 'Landing page with hero video', img: 'ipad-air' },
-    { id: 'calculator', title: 'Calculator', desc: 'With calculation history', img: 'calculator', thumb: 'thumb-light' },
 ];
 
 const MAIZE_PHONES = ['maizenex-home', 'maizenex', 'maizenex-results'];
@@ -90,10 +89,9 @@ export default function Projects() {
 
                             <article className="bento-card pj-col">
                                 <div className="bento-text">
-                                    <h3 className="bento-title">YMZM · Full Stack</h3>
-                                    <p className="bento-kicker">Catering booking site</p>
-                                    <p className="bento-desc">I designed the booking flow and built the front end,
-                                        from packages to a confirmed reservation.</p>
+                                    <h3 className="bento-title">YMZM Catering</h3>
+                                    <p className="bento-kicker">Catering booking site · Team project</p>
+                                    <p className="bento-desc">Co-designed the booking flow and built the front end for a team catering and rentals site.</p>
                                 </div>
                                 <ShotScroller position="scroller-col" shots={PROJECTS.ymzm.gallery} fill />
                                 {hit('ymzm', 'YMZM Catering')}

@@ -20,12 +20,11 @@ export default function Journey() {
                 <div className="moments">
                     {MOMENTS.map((m, i) => {
                         const photo = m.photos?.[0];
+                        const total = m.photos?.length ?? 0;
                         const isOpen = i === open;
                         return (
-                            <button type="button" key={m.title} aria-expanded={isOpen}
-                                className={'moment' + (isOpen ? ' is-open' : '')}
-                                onMouseEnter={() => setOpen(i)} onFocus={() => setOpen(i)}
-                                onClick={() => setOpen(i)}>
+                            <div key={m.title} className={'moment' + (isOpen ? ' is-open' : '')}
+                                onMouseEnter={() => setOpen(i)}>
                                 {photo
                                     ? <img className="moment-photo" src={asset(photo)} alt="" loading="lazy" />
                                     : <i className="bi bi-geo-alt moment-fallback" aria-hidden="true"></i>}
@@ -37,8 +36,17 @@ export default function Journey() {
                                     </span>
                                     <span className="moment-title">{m.title}</span>
                                     {m.desc && <span className="moment-desc">{m.desc}</span>}
+                                    {total > 0 && (
+                                        <a className="moment-view" href={'#journey/' + m.id}
+                                            aria-label={`View ${total} ${total === 1 ? 'photo' : 'photos'} of ${m.title}`}>
+                                            {total} {total === 1 ? 'photo' : 'photos'} <span aria-hidden="true">&middot;</span> View photos <i className="bi bi-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    )}
                                 </span>
-                            </button>
+                                {/* covers the folded card, opens it on click or keyboard focus */}
+                                <button type="button" className="moment-toggle" aria-expanded={isOpen}
+                                    aria-label={m.title} onFocus={() => setOpen(i)} onClick={() => setOpen(i)}></button>
+                            </div>
                         );
                     })}
                 </div>

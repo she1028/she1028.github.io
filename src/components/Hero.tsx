@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import DailyDrivers from './DailyDrivers';
 import HomeCards from './HomeCards';
+import ResumeDialog from './ResumeDialog';
 
 export default function Hero() {
+    const [resumeOpen, setResumeOpen] = useState(false);
+
     return (
         <header className="home" id="home">
             <div className="container">
@@ -10,15 +14,16 @@ export default function Hero() {
                         <h1 className="home-title">Still learning. <span className="text-grad">Already building.</span></h1>
                         <p className="home-sub">A front-end developer who builds functional web and mobile solutions from design to deployment, with working experience in back-end services and databases.</p>
                     </div>
-                    {/* off for now, the file is public/resume/Shella_May_Cuenca_Resume_.pdf */}
-                    <button type="button" className="home-contact" disabled>
-                        <i className="bi bi-download" aria-hidden="true"></i> Download Resume
+                    {/* opens the viewer, the download button lives inside it */}
+                    <button type="button" className="home-contact" onClick={() => setResumeOpen(true)}>
+                        <i className="bi bi-file-earmark-person" aria-hidden="true"></i> View Resume
                     </button>
                 </div>
 
                 <DailyDrivers />
                 <HomeCards />
             </div>
+            <ResumeDialog open={resumeOpen} onClose={() => setResumeOpen(false)} />
         </header>
     );
 }

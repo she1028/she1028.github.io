@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import type { CreativeWork } from '../data/creative';
+import { useAccessibility } from '../hooks/useAccessibility';
 
 interface Props {
     work: CreativeWork | null;
@@ -7,43 +9,40 @@ interface Props {
 }
 
 export default function VideoDialog({ work, onClose }: Props) {
-    const dialog = useRef<HTMLDialogElement>(null);
+    const { reduceMotion } = useAccessibility();
+    const still = reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     useEffect(() => {
-        const el = dialog.current!;
-        if (work && !el.open) el.showModal();
-    }, [work]);
+        if (!work) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [work, onClose]);
 
-    // the close event can arrive late, so clear the work right away
-    const close = () => {
-        dialog.current?.close();
-        onClose();
-    };
+    if (!work) return null;
 
-    return (
-        // clicking the backdrop outside the panel closes it
-        <dialog className="project-dialog media-dialog" ref={dialog} aria-label={work?.title}
-            // covers the Esc key, ignored if already reopened
-            onClose={(e) => { if (!e.currentTarget.open) onClose(); }}
-            onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-            <button className="pd-close" type="button" aria-label="Close" onClick={close}>
-                <i className="bi bi-x-lg"></i>
+    // rendered on the body using the same full-screen viewer chrome as PhotoViewer
+    return createPortal(
+        <div className="viewer" role="dialog" aria-modal="true" aria-label={work.title}
+            onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+            <button className="viewer-close" type="button" aria-label="Close" onClick={onClose}>
+                <i className="bi bi-x-lg" aria-hidden="true"></i>
             </button>
-            {/* removed on close so the video stops */}
-            {work && (
-                <>
-                    {work.type === 'video' ? (
-                        <video key={work.src} src={work.src} className={work.blackBg ? 'drop-black' : undefined}
-                            controls autoPlay muted loop playsInline />
-                    ) : (
-                        <img src={work.src} alt={work.title} />
-                    )}
-                    <div className="media-caption">
-                        <p className="bento-kicker">{work.kind}</p>
-                        <h3 className="row-title">{work.title}</h3>
-                    </div>
-                </>
-            )}
-        </dialog>
+            <div className="viewer-stage" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+                {work.type === 'video' ? (
+                    <video key={work.src} src={work.src} className={work.blackBg ? 'drop-black' : undefined}
+                        controls autoPlay={!still} muted loop playsInline />
+                ) : (
+                    <img src={work.src} alt={work.title} />
+                )}
+            </div>
+            <div className="viewer-caption">
+                <p className="bento-kicker">{work.kind}</p>
+                <h3>{work.title}</h3>
+            </div>
+        </div>,
+        document.body,
     );
 }
