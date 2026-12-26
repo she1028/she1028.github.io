@@ -31,7 +31,8 @@ export default function ProgressShowcase({ shape, screens }: Props) {
         if (!pinned) return;
         const update = () => {
             const passed = -track.current!.getBoundingClientRect().top;
-            setIndex(Math.max(0, Math.min(last, Math.round(passed / stepSize()))));
+            // floor, so the first screen (login or home) holds for a full step before the next one
+            setIndex(Math.max(0, Math.min(last, Math.floor((passed + 40) / stepSize()))));
         };
         // capture, the scroller is <main> on wide screens and the window on small ones
         document.addEventListener('scroll', update, true);
@@ -88,17 +89,7 @@ export default function ProgressShowcase({ shape, screens }: Props) {
                     ))}
                 </button>
 
-                {!single && (
-                    <div className="cs-screen-controls">
-                        <button type="button" className="cs-step-btn" aria-label="Previous screen" onClick={() => step(-1)}>
-                            <i className="bi bi-chevron-left" aria-hidden="true"></i>
-                        </button>
-                        <p className="cs-caption" aria-live="polite">{current.caption}</p>
-                        <button type="button" className="cs-step-btn" aria-label="Next screen" onClick={() => step(1)}>
-                            <i className="bi bi-chevron-right" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                )}
+                {!single && <p className="cs-caption" aria-live="polite">{current.caption}</p>}
             </div>
 
             {pinned && <div ref={spacer} style={{ height: last * STEP }} aria-hidden="true"></div>}

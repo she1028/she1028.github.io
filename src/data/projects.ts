@@ -54,7 +54,8 @@ const projects = {
         ],
         tags: ['HTML5/CSS3', 'JavaScript', 'Bootstrap', 'Chart.js', 'Supabase', 'PostgreSQL'],
         gallery: [
-            { src: asset('img/projects/curra-dashboard.webp'), caption: 'Dashboard: savings, this month\'s expenses and income, and a money flow chart', alt: 'Curra dashboard with savings, expenses, and income cards above a monthly money flow chart' },
+            { src: asset('img/projects/curra-login.png'), caption: 'Log in to your account', alt: 'Curra log in page with email and password fields' },
+            { src: asset('img/projects/curra-dashboard-v2.png'), caption: 'Dashboard: savings, this month\'s expenses and income, and a money flow chart', alt: 'Curra dashboard with savings, expenses, and income cards above a monthly money flow chart' },
             { src: asset('img/projects/curra-expenses.webp'), caption: 'Daily expense tracker: a week strip, categories, and a daily receipt', alt: 'Curra daily expense tracker with a week strip, an add expense form, and a receipt' },
             { src: asset('img/projects/curra-savings.webp'), caption: 'Shared savings: members log what they put aside toward one goal', alt: 'Curra shared savings page with the total saved, a progress bar, and members' },
             { src: asset('img/projects/curra-currency.webp'), caption: 'Currency: a converter and exchange rate trends', alt: 'Curra currency page with a converter and a 30 day exchange rate chart' }

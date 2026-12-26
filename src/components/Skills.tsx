@@ -1,6 +1,6 @@
 import { CERTIFICATE_COUNT } from '../data/journey';
 import { PROJECTS } from '../data/projects';
-import { LEARNING, SKILL_COUNT, SKILL_GROUPS, type SkillGroup } from '../data/skills';
+import { SKILL_COUNT, SKILL_GROUPS, type SkillGroup } from '../data/skills';
 import { useCountUp } from '../hooks/useCountUp';
 
 const STATS = [
@@ -21,12 +21,11 @@ function Stat({ count, name }: { count: number; name: string }) {
     );
 }
 
-function CardHead({ g, count = true }: { g: Pick<SkillGroup, 'title' | 'icon' | 'skills'>; count?: boolean }) {
+function CardHead({ g }: { g: SkillGroup }) {
     return (
         <div className="sk-head">
             <span className="sk-icon"><i className={'bi bi-' + g.icon} aria-hidden="true"></i></span>
             <h3>{g.title}</h3>
-            {count && <span className="sk-count">{g.skills.length} skills</span>}
         </div>
     );
 }
@@ -83,21 +82,6 @@ export default function Skills() {
                                     <li key={skill}>
                                         <strong>{skill}</strong>
                                         <span>{languages.details?.[skill]}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
-
-                        <section className="bento-card sk-card sk-learning" aria-label="Learning now">
-                            <CardHead g={{ title: 'Learning now', icon: 'lightning-charge-fill', skills: [] }}
-                                count={false} />
-                            <ul className="sk-list">
-                                {LEARNING.map((item) => (
-                                    <li key={item.name}>
-                                        <span className="sk-list-text">
-                                            <strong>{item.name}</strong>
-                                            <span>{item.note}</span>
-                                        </span>
                                     </li>
                                 ))}
                             </ul>

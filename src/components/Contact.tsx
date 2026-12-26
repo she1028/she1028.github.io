@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../asset';
 import { useAccessibility } from '../hooks/useAccessibility';
-import ResumeDialog from './ResumeDialog';
 
-const GITHUB = 'https://github.com/she1028';
 const LINKEDIN = 'https://www.linkedin.com/in/shellamay-cuenca';
 const EMAIL = 'shellamaycuenca21@gmail.com';
 
 export default function Contact() {
-    const [resumeOpen, setResumeOpen] = useState(false);
     const [copied, setCopied] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
     const copyTimer = useRef(0);
@@ -53,17 +50,6 @@ export default function Contact() {
                         <p className="lead-text mt-3">I'm currently looking for an <strong>OJT / internship</strong> in
                             front-end or web development. If your team has an opening, or you just want to talk about my
                             work, I'd love to hear from you.</p>
-                        <div className="d-flex gap-3 mt-3 flex-wrap">
-                            <a href={`mailto:${EMAIL}?subject=Internship%20Opportunity`} className="btn btn-grad">
-                                Email Me <i className="bi bi-envelope ms-1"></i>
-                            </a>
-                            <a href={LINKEDIN} target="_blank" rel="noopener" className="btn btn-outline-soft">
-                                <i className="bi bi-linkedin me-1"></i> LinkedIn
-                            </a>
-                            <button type="button" className="btn btn-outline-soft" onClick={() => setResumeOpen(true)}>
-                                <i className="bi bi-file-earmark-person me-1" aria-hidden="true"></i> View Resume
-                            </button>
-                        </div>
                     </div>
                     <div className="col-lg-6">
                         <div className="quote-card mb-4">
@@ -83,25 +69,20 @@ export default function Contact() {
                                     remote</span></li>
                             </ul>
                         </div>
-                        <div>
-                            <div className="social-row mb-3">
-                                <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub"><i className="bi bi-github"></i></a>
-                                <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn"><i className="bi bi-linkedin"></i></a>
-                                <a href={`mailto:${EMAIL}`} aria-label="Email"><i className="bi bi-envelope"></i></a>
-                            </div>
-                            <div className="contact-email-row mb-1">
+                        <div className="contact-lines">
+                            <div className="contact-email-row">
                                 <a href={`mailto:${EMAIL}`} className="contact-line small">
                                     <i className="bi bi-envelope me-2" aria-hidden="true"></i>{EMAIL}
                                 </a>
-                                <button type="button" className="copy-email-btn" onClick={copyEmail}>
+                                <button type="button" className="copy-email-btn" onClick={copyEmail}
+                                    aria-label={copied ? 'Email copied' : 'Copy email'} title="Copy email">
                                     <i className={copied ? 'bi bi-check-lg' : 'bi bi-copy'} aria-hidden="true"></i>
-                                    <span>{copied ? 'Copied' : 'Copy email'}</span>
                                 </button>
                                 <span className="visually-hidden" aria-live="polite">
                                     {copied ? 'Email copied to clipboard' : ''}
                                 </span>
                             </div>
-                            <p className="small mb-1">
+                            <p className="small">
                                 <a href="tel:+639319575334" className="contact-line">
                                     <i className="bi bi-telephone me-2"></i>+63 931 957 5334
                                 </a>
@@ -120,7 +101,6 @@ export default function Contact() {
                     </video>
                 </div>
             </div>
-            <ResumeDialog open={resumeOpen} onClose={() => setResumeOpen(false)} />
         </section>
     );
 }

@@ -45,12 +45,13 @@ const webScreen = (tab: string, file: string, caption: string, alt: string): Scr
 const front = (id: ProjectId): Screen => ({ ...cover(id)[0], tab: 'Home', caption: 'Front page' });
 
 const curraScreens: Screen[] = [
-    gallery('curra', ['Home'])[0],
     curraScreen('Log in', 'curra-login.png', 'Log in to your account', 'Curra log in page with email and password fields'),
     curraScreen('Dashboard', 'curra-dashboard-v2.png', 'Dashboard: savings, expenses, income, and money flow', 'Curra dashboard with savings, expenses, and income cards above a money flow chart'),
     curraScreen('Income', 'curra-income.webp', 'Income: add money in and review past entries', 'Curra income page with an add income form and a list of entries'),
     curraScreen('Savings', 'curra-savings-v2.png', 'Savings: add to savings and see how it grew', 'Curra savings page with totals, an add to savings form, and a monthly chart'),
-    ...gallery('curra', ['Home', 'Expenses', 'Shared', 'Currency']).slice(1),
+    curraScreen('Expenses', 'curra-expenses.webp', 'Daily expense tracker: a week strip, categories, and a daily receipt', 'Curra daily expense tracker with a week strip, an add expense form, and a receipt'),
+    curraScreen('Shared', 'curra-savings.webp', 'Shared savings: members log what they put aside toward one goal', 'Curra shared savings page with the total saved, a progress bar, and members'),
+    curraScreen('Currency', 'curra-currency.webp', 'Currency: a converter and exchange rate trends', 'Curra currency page with a converter and a 30 day exchange rate chart'),
 ];
 
 export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {

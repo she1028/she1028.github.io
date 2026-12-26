@@ -16,7 +16,6 @@ export default function MomentPhotos({ moment }: { moment: Moment }) {
                     <p className="mp-meta">
                         {moment.date && <span className="mp-date">{moment.date}</span>}
                         <span><i className="bi bi-geo-alt-fill" aria-hidden="true"></i> {moment.place}</span>
-                        <span>{photos.length} {photos.length === 1 ? 'photo' : 'photos'}</span>
                     </p>
                     <h1 className="page-title">{moment.title}</h1>
                     {moment.desc && <p className="page-sub">{moment.desc}</p>}

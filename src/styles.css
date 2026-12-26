@@ -1019,10 +1019,6 @@
      .sk-grid {
          grid-template-columns: repeat(2, minmax(0, 1fr));
      }
-
-     .sk-learning {
-         grid-column: 1 / -1;
-     }
  }
 
  @container sk (min-width: 780px) {
@@ -1032,12 +1028,13 @@
 
      .sk-front,
      .sk-backend { grid-column: span 6; }
-     .sk-tools { grid-column: span 5; }
-     .sk-mobile { grid-column: span 4; }
-     .sk-ai { grid-column: span 3; }
-     .sk-languages { grid-column: span 8; }
-     .sk-learning { grid-column: span 4; }
+     .sk-tools { grid-column: span 7; }
+     .sk-mobile { grid-column: span 5; }
+     .sk-ai { grid-column: span 5; }
+     .sk-languages { grid-column: span 7; }
+ }
 
+ @container sk (min-width: 900px) {
      .sk-languages .sk-tiles {
          grid-template-columns: repeat(4, minmax(0, 1fr));
      }
@@ -1083,7 +1080,6 @@
  }
 
  .sk-chips,
- .sk-list,
  .sk-tiles {
      margin: 0;
      padding: 0;
@@ -1115,50 +1111,20 @@
      color: var(--text-soft);
  }
 
- /* Learning now: a short list with dividers */
- .sk-list li {
-     display: flex;
-     align-items: center;
-     gap: 12px;
-     padding: 12px 0;
- }
-
- .sk-list li + li {
-     border-top: 1px solid var(--border);
- }
-
- .sk-list-text {
-     display: flex;
-     flex-direction: column;
-     gap: 2px;
-     min-width: 0;
- }
-
- .sk-list-text strong {
-     font-size: 15px;
-     font-weight: 800;
- }
-
- .sk-list-text span {
-     font-size: 12.5px;
-     color: var(--text-soft);
- }
-
  /* Other languages: one tile each */
  .sk-tiles {
-     flex: 1;
      display: grid;
      grid-template-columns: repeat(2, minmax(0, 1fr));
-     gap: 10px;
+     gap: 8px;
  }
 
  .sk-tiles li {
      display: flex;
      flex-direction: column;
-     justify-content: flex-end;
+     justify-content: center;
      gap: 2px;
-     padding: 14px;
-     border-radius: 14px;
+     padding: 10px 12px;
+     border-radius: 12px;
      /* a light wash of the site's purple-pink */
      background: linear-gradient(135deg, rgba(174, 107, 171, 0.26), rgba(142, 63, 140, 0.16)), #1a2038;
      border: 1px solid rgba(196, 143, 193, 0.34);
@@ -1171,12 +1137,12 @@
  }
 
  .sk-tiles strong {
-     font-size: 16px;
+     font-size: 14.5px;
      font-weight: 800;
  }
 
  .sk-tiles span {
-     font-size: 12.5px;
+     font-size: 12px;
      color: var(--text-soft);
  }
 
@@ -2316,20 +2282,16 @@
          font-size: 12.5px;
      }
 
-     .sk-list li {
-         padding: 8px 0;
-     }
-
      .sk-tiles {
-         gap: 8px;
+         gap: 6px;
      }
 
      .sk-tiles li {
-         padding: 10px 12px;
+         padding: 8px 10px;
      }
 
      .sk-tiles strong {
-         font-size: 15px;
+         font-size: 14px;
      }
  }
 
@@ -3073,28 +3035,36 @@
  }
 
  .copy-email-btn {
-     display: inline-flex;
-     align-items: center;
-     gap: 6px;
-     min-height: 44px;
-     padding: 0 14px;
-     border-radius: 999px;
-     background: rgba(22, 28, 51, 0.75);
-     border: 1px solid var(--border);
-     color: #EDEEF3;
-     font-size: 12.5px;
-     font-weight: 600;
-     transition: border-color 0.2s, color 0.2s, background 0.2s;
- }
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #EDEEF3;
+    font-size: 15px;
+    transition: color 0.2s;
+}
 
- .copy-email-btn:hover {
-     border-color: rgba(196, 143, 193, 0.6);
-     color: var(--purple-pink-3);
-     background: #1c2340;
- }
+.copy-email-btn:hover {
+    color: var(--purple-pink-3);
+}
 
+/* smaller buttons on the contact page */
+#contact .btn {
+    padding: 8px 16px;
+    font-size: 14px;
+}
 
- /* main only takes focus from code */
+#contact .social-row a {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+}
+
+/* main only takes focus from code */
  main:focus {
      outline: none;
  }
@@ -3541,7 +3511,8 @@ main > .page:has(> .case):not([hidden]) {
 }
 
 .cs-body .cs-caption {
-    flex: 1;
+    align-self: center;
+    width: 100%;
     max-width: 56ch;
     min-height: 44px;
     margin: 0;
@@ -3896,4 +3867,23 @@ html[data-motion] .drivers-window::-webkit-scrollbar {
 
 html[data-motion] .drivers-list.is-copy {
     display: none;
+}
+
+/* the three contact lines share the same spacing */
+.contact-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-lines p {
+    margin: 0;
+}
+
+.contact-lines .contact-email-row {
+    min-height: 24px;
+}
+
+.contact-lines .copy-email-btn {
+    margin: -10px 0;
 }

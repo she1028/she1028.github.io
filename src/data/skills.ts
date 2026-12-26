@@ -21,7 +21,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
         id: 'mobile',
         title: 'Mobile',
         icon: 'phone',
-        skills: ['Kotlin', 'Android XML Layouts', 'CameraX', 'Localization (EN/FIL)'],
+        skills: ['Kotlin', 'Dart', 'Android XML Layouts', 'CameraX', 'Localization (EN/FIL)'],
         note: 'Built MaizeNex with these.',
     },
     {
@@ -56,11 +56,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
         icon: 'tools',
         skills: ['Git & GitHub', 'Android Studio', 'VS Code', 'Figma', 'Canva', 'Blender'],
     },
-];
-
-export const LEARNING = [
-    { name: 'React', note: 'This portfolio runs on it' },
-    { name: 'Advanced JavaScript', note: 'Going past the basics' },
 ];
 
 export const SKILL_COUNT = new Set(SKILL_GROUPS.flatMap((g) => g.skills.map((s) => s.toLowerCase()))).size;

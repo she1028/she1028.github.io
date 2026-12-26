@@ -39,7 +39,7 @@ export default function Journey() {
                                     {total > 0 && (
                                         <a className="moment-view" href={'#journey/' + m.id}
                                             aria-label={`View ${total} ${total === 1 ? 'photo' : 'photos'} of ${m.title}`}>
-                                            {total} {total === 1 ? 'photo' : 'photos'} <span aria-hidden="true">&middot;</span> View photos <i className="bi bi-arrow-right" aria-hidden="true"></i>
+                                            {'View photos'} <i className="bi bi-arrow-right" aria-hidden="true"></i>
                                         </a>
                                     )}
                                 </span>
