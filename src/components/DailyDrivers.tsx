@@ -1,13 +1,12 @@
 import { TOOLS } from '../data/tools';
 import { asset } from '../asset';
-import { useAccessibility } from '../hooks/useAccessibility';
+import { useReducedMotion } from '../hooks/useAccessibility';
 
 // the second copy makes the loop seamless
 const COPIES = [false, true];
 
 export default function DailyDrivers() {
-    const { reduceMotion } = useAccessibility();
-    const still = reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = useReducedMotion();
 
     return (
         <div className="drivers">

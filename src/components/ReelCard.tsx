@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ProjectId } from '../data/projects';
-import { reflow } from '../motion';
 import { asset } from '../asset';
 
 const ITEMS: { id: ProjectId; name: string; summary: string; img: string }[] = [
@@ -10,19 +9,9 @@ const ITEMS: { id: ProjectId; name: string; summary: string; img: string }[] = [
 
 export default function ReelCard() {
     const [front, setFront] = useState(0);
-    const reel = useRef<HTMLDivElement>(null);
     const current = ITEMS[front];
 
-    const animate = () => {
-        // replay the toss animation whenever the front card changes
-        const el = reel.current!;
-        el.classList.remove('is-spinning');
-        reflow(el);
-        el.classList.add('is-spinning');
-    };
-
     const spin = () => {
-        animate();
         setFront((i) => (i + 1) % ITEMS.length);
     };
 
@@ -36,7 +25,7 @@ export default function ReelCard() {
                     <span>Spin<span className="reel-spin-more"> the reel</span></span>
                 </button>
             </div>
-            <div className="reel" ref={reel}>
+            <div className="reel">
                 {ITEMS.map((item, i) => (
                     <div className={i === front ? 'reel-item is-front' : 'reel-item'} key={item.id}>
                         <img src={item.img} alt="" loading="lazy" />

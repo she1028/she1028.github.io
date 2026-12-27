@@ -24,7 +24,7 @@ export default function Journey() {
                         const isOpen = i === open;
                         return (
                             <div key={m.title} className={'moment' + (isOpen ? ' is-open' : '')}
-                                onMouseEnter={() => setOpen(i)}>
+                                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOpen(i); }}>
                                 {photo
                                     ? <img className="moment-photo" src={asset(photo)} alt="" loading="lazy" />
                                     : <i className="bi bi-geo-alt moment-fallback" aria-hidden="true"></i>}

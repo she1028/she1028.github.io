@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { canAnimate } from '../motion';
+import { useReducedMotion } from './useAccessibility';
 
 // counts up from 0 once the element scrolls into view
 export function useCountUp<T extends HTMLElement>(count: number) {
-    const [value, setValue] = useState(canAnimate ? 0 : count);
+    const reduced = useReducedMotion();
+    const canCount = !reduced && 'IntersectionObserver' in window;
+    const [value, setValue] = useState(canCount ? 0 : count);
     const ref = useRef<T>(null);
 
     useEffect(() => {
-        if (!canAnimate) return;
+        if (!canCount) {
+            setValue(count);
+            return;
+        }
         let frame = 0;
         const observer = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) return;
@@ -21,12 +26,12 @@ export function useCountUp<T extends HTMLElement>(count: number) {
             };
             frame = requestAnimationFrame(step);
         }, { threshold: 0.6 });
-        observer.observe(ref.current!);
+        if (ref.current) observer.observe(ref.current);
         return () => {
             observer.disconnect();
             cancelAnimationFrame(frame);
         };
-    }, [count]);
+    }, [count, canCount]);
 
     return [value, ref] as const;
 }

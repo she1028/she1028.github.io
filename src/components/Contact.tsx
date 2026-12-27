@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../asset';
-import { useAccessibility } from '../hooks/useAccessibility';
+import { useReducedMotion } from '../hooks/useAccessibility';
 
 const LINKEDIN = 'https://www.linkedin.com/in/shellamay-cuenca';
 const EMAIL = 'shellamaycuenca21@gmail.com';
@@ -9,8 +9,7 @@ export default function Contact() {
     const [copied, setCopied] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
     const copyTimer = useRef(0);
-    const { reduceMotion } = useAccessibility();
-    const still = reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = useReducedMotion();
 
     useEffect(() => {
         const video = videoRef.current;
@@ -78,6 +77,7 @@ export default function Contact() {
                                     aria-label={copied ? 'Email copied' : 'Copy email'} title="Copy email">
                                     <i className={copied ? 'bi bi-check-lg' : 'bi bi-copy'} aria-hidden="true"></i>
                                 </button>
+                                {copied && <span className="copy-toast" aria-hidden="true">Copied</span>}
                                 <span className="visually-hidden" aria-live="polite">
                                     {copied ? 'Email copied to clipboard' : ''}
                                 </span>

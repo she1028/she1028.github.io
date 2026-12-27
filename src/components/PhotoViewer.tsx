@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { Moment } from '../data/moments';
 import { asset } from '../asset';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 // one photo full screen, its own page (#journey/<moment>/<number>), not a popup
 export default function PhotoViewer({ moment, photo }: { moment: Moment; photo: number }) {
@@ -10,19 +11,21 @@ export default function PhotoViewer({ moment, photo }: { moment: Moment; photo: 
     const base = '#journey/' + moment.id;
     const prev = (photo - 2 + total) % total + 1;
     const next = photo % total + 1;
+    const viewerRef = useRef<HTMLElement>(null);
 
     // moving between photos replaces the history entry, so Back returns to the photos page
     const go = (n: number) => window.location.replace(`${base}/${n}`);
 
+    useFocusTrap(true, viewerRef, () => { window.location.hash = base; });
+
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'ArrowLeft' && total > 1) go(prev);
-            else if (e.key === 'ArrowRight' && total > 1) go(next);
-            else if (e.key === 'Escape') window.location.hash = base;
+            if (e.key === 'ArrowLeft' && total > 1) window.location.replace(`${base}/${prev}`);
+            else if (e.key === 'ArrowRight' && total > 1) window.location.replace(`${base}/${next}`);
         };
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
-    });
+    }, [base, prev, next, total]);
 
     const step = (n: number) => (e: React.MouseEvent) => {
         e.preventDefault();
@@ -31,7 +34,8 @@ export default function PhotoViewer({ moment, photo }: { moment: Moment; photo: 
 
     // rendered on the body, so the sidebar and the text size zoom of the pages can't affect it
     return createPortal(
-        <article className="viewer" aria-label={`${moment.title}, photo ${photo} of ${total}`}>
+        <article className="viewer" ref={viewerRef} role="dialog" aria-modal="true" tabIndex={-1}
+            aria-label={`${moment.title}, photo ${photo} of ${total}`}>
             <a className="viewer-close" href={base} aria-label="Close photo">
                 <i className="bi bi-x-lg" aria-hidden="true"></i>
             </a>

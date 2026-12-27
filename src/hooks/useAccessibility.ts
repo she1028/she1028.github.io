@@ -68,3 +68,21 @@ const subscribe = (listener: () => void) => {
 };
 
 export const useAccessibility = () => useSyncExternalStore(subscribe, () => state);
+
+const motionQuery = typeof window !== 'undefined'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+
+const subscribeSystemMotion = (listener: () => void) => {
+    if (!motionQuery) return () => {};
+    motionQuery.addEventListener('change', listener);
+    return () => motionQuery.removeEventListener('change', listener);
+};
+
+const getSystemMotion = () => motionQuery?.matches ?? false;
+
+export function useReducedMotion(): boolean {
+    const { reduceMotion } = useAccessibility();
+    const systemReduced = useSyncExternalStore(subscribeSystemMotion, getSystemMotion, () => false);
+    return reduceMotion || systemReduced;
+}

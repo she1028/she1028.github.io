@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { CreativeWork } from '../data/creative';
-import { useAccessibility } from '../hooks/useAccessibility';
+import { useReducedMotion } from '../hooks/useAccessibility';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface Props {
     work: CreativeWork | null;
@@ -9,23 +10,17 @@ interface Props {
 }
 
 export default function VideoDialog({ work, onClose }: Props) {
-    const { reduceMotion } = useAccessibility();
-    const still = reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = useReducedMotion();
+    const viewerRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        if (!work) return;
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        document.addEventListener('keydown', onKey);
-        return () => document.removeEventListener('keydown', onKey);
-    }, [work, onClose]);
+    useFocusTrap(Boolean(work), viewerRef, onClose);
 
     if (!work) return null;
 
     // rendered on the body using the same full-screen viewer chrome as PhotoViewer
     return createPortal(
-        <div className="viewer" role="dialog" aria-modal="true" aria-label={work.title}
+        <div className="viewer" ref={viewerRef} role="dialog" aria-modal="true" tabIndex={-1}
+            aria-label={work.title}
             onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
             <button className="viewer-close" type="button" aria-label="Close" onClick={onClose}>
                 <i className="bi bi-x-lg" aria-hidden="true"></i>

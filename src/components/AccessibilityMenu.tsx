@@ -7,6 +7,7 @@ import {
     useAccessibility,
     type TextSize,
 } from '../hooks/useAccessibility';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 
 const SIZES: { label: string; value: TextSize }[] = [
     { label: 'A', value: 0 },
@@ -20,61 +21,67 @@ const SWITCHES = [
     { key: 'underline', title: 'Underline links', note: 'Every link gets a line' },
 ] as const;
 
-// the round button in the sidebar and the settings panel it opens
-export default function AccessibilityMenu() {
+// the round button in the sidebar (or floating on case studies) and the settings panel it opens
+export default function AccessibilityMenu({ floating = false }: { floating?: boolean }) {
     const settings = useAccessibility();
     const [open, setOpen] = useState(false);
-    const [pos, setPos] = useState({ left: 0, bottom: 0 });
+    const [pos, setPos] = useState({ left: 12, bottom: 12, maxHeight: 'calc(100dvh - 24px)' });
     const trigger = useRef<HTMLButtonElement>(null);
     const panel = useRef<HTMLDivElement>(null);
+
+    useFocusTrap(open, panel, () => setOpen(false));
 
     // fixed to the button, the sidebar clips anything inside it
     useLayoutEffect(() => {
         if (!open || !trigger.current) return;
         const place = () => {
             const rect = trigger.current!.getBoundingClientRect();
-            setPos({ left: Math.max(12, rect.left), bottom: window.innerHeight - rect.top + 12 });
+            const panelW = Math.min(262, window.innerWidth - 24);
+            const left = Math.min(Math.max(12, rect.left), Math.max(12, window.innerWidth - panelW - 12));
+            const rawBottom = window.innerHeight - rect.top + 12;
+            const panelH = panel.current?.offsetHeight ?? 320;
+            const maxBottom = Math.max(12, window.innerHeight - panelH - 12);
+            const bottom = Math.min(Math.max(12, rawBottom), maxBottom);
+            setPos({ left, bottom, maxHeight: 'calc(100dvh - 24px)' });
         };
         place();
         window.addEventListener('resize', place);
-        return () => window.removeEventListener('resize', place);
+        document.addEventListener('scroll', place, true);
+        return () => {
+            window.removeEventListener('resize', place);
+            document.removeEventListener('scroll', place, true);
+        };
     }, [open]);
 
     useEffect(() => {
         if (!open) return;
-        panel.current?.focus();
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape') return;
-            setOpen(false);
-            trigger.current?.focus();
-        };
         const onPointer = (event: PointerEvent) => {
             const target = event.target as Node;
             if (!panel.current?.contains(target) && !trigger.current?.contains(target)) setOpen(false);
         };
-        document.addEventListener('keydown', onKey);
         document.addEventListener('pointerdown', onPointer);
         return () => {
-            document.removeEventListener('keydown', onKey);
             document.removeEventListener('pointerdown', onPointer);
         };
     }, [open]);
 
     return (
         <>
-            <button type="button" className="sidebar-badge" ref={trigger} aria-label="Accessibility options"
+            <button type="button" className={floating ? 'sidebar-badge is-floating' : 'sidebar-badge'}
+                ref={trigger} aria-label="Accessibility options"
                 aria-haspopup="dialog" aria-expanded={open} aria-controls="a11y-panel"
                 onClick={() => setOpen((value) => !value)}>
                 <i className="bi bi-person-arms-up" aria-hidden="true"></i>
             </button>
 
             {open && createPortal(
-                <div className="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility" tabIndex={-1}
-                    ref={panel} style={{ left: pos.left, bottom: pos.bottom }}>
+                <div className="a11y-panel" id="a11y-panel" role="dialog" aria-modal="true"
+                    aria-label="Accessibility" tabIndex={-1}
+                    ref={panel} style={{ left: pos.left, bottom: pos.bottom, maxHeight: pos.maxHeight, overflowY: 'auto' }}>
                     <div className="a11y-head">
                         <h2>Accessibility</h2>
                         <button type="button" className="a11y-close" aria-label="Close accessibility options"
-                            onClick={() => { setOpen(false); trigger.current?.focus(); }}>
+                            onClick={() => setOpen(false)}>
                             <i className="bi bi-x-lg" aria-hidden="true"></i>
                         </button>
                     </div>

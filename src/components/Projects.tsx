@@ -24,21 +24,33 @@ type FilterId = (typeof FILTERS)[number]['id'];
 
 export default function Projects() {
     const [filter, setFilter] = useState<FilterId>('web');
+    const [hasSwitched, setHasSwitched] = useState(false);
     const group = useRef<HTMLDivElement>(null);
-    // the sliding pill follows the pressed button, so it needs that button's position and width
-    const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+    // the sliding pill follows the pressed button via GPU clip-path
+    const [pill, setPill] = useState<{ left: number; right: number } | null>(null);
 
     useLayoutEffect(() => {
         const el = group.current!;
         const place = () => {
             const btn = el.querySelector<HTMLElement>('button[aria-pressed="true"]');
-            if (btn) setPill({ x: btn.offsetLeft, w: btn.offsetWidth });
+            if (btn) {
+                const trackW = Math.max(0, el.clientWidth - 6);
+                const left = Math.max(0, btn.offsetLeft - 3);
+                const right = Math.max(0, trackW - (left + btn.offsetWidth));
+                setPill({ left, right });
+            }
         };
         place();
         const watch = new ResizeObserver(place);
         watch.observe(el);
         return () => watch.disconnect();
     }, [filter]);
+
+    const switchFilter = (id: FilterId) => {
+        if (id === filter) return;
+        setHasSwitched(true);
+        setFilter(id);
+    };
     // restore with the page-sub line below
     // const active = FILTERS.find((f) => f.id === filter)!;
 
@@ -58,18 +70,18 @@ export default function Projects() {
                         ref={group}>
                         {pill && (
                             <span className="pj-pill" aria-hidden="true"
-                                style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}></span>
+                                style={{ clipPath: `inset(0 ${pill.right}px 0 ${pill.left}px round 999px)` }}></span>
                         )}
                         {FILTERS.map((f) => (
                             <button type="button" key={f.id} aria-pressed={filter === f.id}
-                                onClick={() => setFilter(f.id)}>
+                                onClick={() => switchFilter(f.id)}>
                                 <i className={'bi bi-' + f.icon} aria-hidden="true"></i>{f.label}
                             </button>
                         ))}
                     </div>
                 </header>
 
-                <div className="bento-wrap pj-wrap" key={filter}>
+                <div className={hasSwitched ? 'bento-wrap pj-wrap is-switching' : 'bento-wrap pj-wrap'} key={filter}>
                     {filter === 'creative' ? <CreativeGallery /> : (
                         <div className="pj-grid">
                             <article className="bento-card pj-maize">

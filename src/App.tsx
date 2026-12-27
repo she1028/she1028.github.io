@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ComponentType } from 'react';
 import About from './components/About';
+import AccessibilityMenu from './components/AccessibilityMenu';
 import CaseStudy from './components/CaseStudy';
 import Contact from './components/Contact';
 import CursorRing from './components/CursorRing';
@@ -11,7 +12,7 @@ import Navbar from './components/Navbar';
 import Particles from './components/Particles';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import { useAccessibility } from './hooks/useAccessibility';
+import { useReducedMotion } from './hooks/useAccessibility';
 import { useCaseId, useMoment, useMomentPhoto, usePage, type PageId } from './hooks/usePage';
 import { useReveal } from './hooks/useReveal';
 
@@ -29,8 +30,8 @@ export default function App() {
     const caseId = useCaseId();
     const moment = useMoment();
     const photo = useMomentPhoto();
-    const { reduceMotion } = useAccessibility();
-    useReveal(page);
+    const reduced = useReducedMotion();
+    useReveal(page, reduced);
     const main = useRef<HTMLElement>(null);
 
     // each page opens at the top, focus lets the keyboard scroll it
@@ -44,33 +45,33 @@ export default function App() {
         <>
             <div className="bg-particles" aria-hidden="true">
                 <Particles
-                    particleColors={['#ffffff', '#ffffff', '#ffffff']}
-                    particleCount={90}
-                    particleSpread={10.5}
-                    speed={0.08}
-                    particleBaseSize={55}
+                    particleColors={['#ffffff', '#c282ff', '#ffffff']}
+                    particleCount={140}
+                    particleSpread={14}
+                    speed={0.09}
+                    particleBaseSize={100}
                     glow={0.5}
                     twinkle={0.3}
                     moveParticlesOnHover={false}
                     hoverEffect="repel"
-                    sizeRandomness={0.75}
+                    sizeRandomness={1}
                     shape="circle"
                     depthOfField={0}
                     connections={false}
                     connectionDistance={110}
                     particleHoverFactor={1}
-                    hoverRadius={75}
+                    hoverRadius={140}
                     drift="up"
-                    driftSpeed={0.3}
+                    driftSpeed={0.5}
                     alphaParticles={false}
                     disableRotation={false}
-                    cameraDistance={12}
+                    cameraDistance={20}
                     variation={0}
                     opacity={1}
-                    clickBurst
-                    intro
+                    clickBurst={false}
+                    intro={false}
                     lightMode={false}
-                    paused={reduceMotion}
+                    paused={reduced}
                 />
             </div>
 
@@ -96,6 +97,8 @@ export default function App() {
                     </div>
                 )}
             </main>
+
+            {caseId && <AccessibilityMenu floating />}
 
             <CursorRing />
         </>

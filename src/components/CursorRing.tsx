@@ -1,16 +1,21 @@
 import { useEffect, useRef } from 'react';
-import { reduceMotion } from '../motion';
+import { useReducedMotion } from '../hooks/useAccessibility';
 
-// share of the gap closed each frame, 1 means no trailing
-const EASE = reduceMotion ? 1 : 0.2;
+// share of the gap closed each frame
+const EASE = 0.2;
 
 export default function CursorRing() {
     const ring = useRef<HTMLDivElement>(null);
+    const reduced = useReducedMotion();
 
-    // mouse only
+    // mouse only, disabled when reduced motion is active
     useEffect(() => {
-        if (!window.matchMedia('(pointer: fine)').matches) return;
-        const el = ring.current!;
+        const el = ring.current;
+        if (!el) return;
+        if (reduced || !window.matchMedia('(pointer: fine)').matches) {
+            el.classList.remove('is-visible');
+            return;
+        }
         let x = 0, y = 0, targetX = 0, targetY = 0, frame = 0;
         let shown = false;
 
@@ -41,10 +46,11 @@ export default function CursorRing() {
         document.documentElement.addEventListener('mouseleave', hide);
         return () => {
             cancelAnimationFrame(frame);
+            el.classList.remove('is-visible');
             document.removeEventListener('mousemove', move);
             document.documentElement.removeEventListener('mouseleave', hide);
         };
-    }, []);
+    }, [reduced]);
 
     return <div className="cursor-ring" ref={ring} aria-hidden="true"></div>;
 }
