@@ -73,7 +73,7 @@
 
  html {
      scroll-behavior: smooth;
-     overflow-x: hidden;
+     overflow-x: clip;
      -webkit-tap-highlight-color: transparent;
      -webkit-text-size-adjust: 100%;
  }
@@ -4608,6 +4608,11 @@ html[data-contrast] .sidebar-badge {
 
     .case {
         padding-top: 24px;
+        gap: 24px 48px;
+    }
+
+    .cs-nav {
+        display: none;
     }
 
     .sidebar-profile {

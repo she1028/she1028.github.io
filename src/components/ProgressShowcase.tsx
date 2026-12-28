@@ -30,7 +30,7 @@ export default function ProgressShowcase({ shape, screens }: Props) {
     useFocusTrap(zoomOpen, viewerRef, () => setZoomOpen(false));
 
     // measured, so it still matches when the text size setting zooms the page
-    const stepSize = () => (spacer.current ? spacer.current.getBoundingClientRect().height / last : STEP);
+    const stepSize = () => (spacer.current ? spacer.current.getBoundingClientRect().height / (last + 0.5) : STEP);
 
     useEffect(() => {
         if (!pinned) return;
@@ -84,7 +84,7 @@ export default function ProgressShowcase({ shape, screens }: Props) {
     }, [zoomOpen, single, index, pinned, screens.length, last]);
 
     return (
-        <div ref={track}>
+        <div ref={track} style={pinned ? { minHeight: `calc(100dvh + ${(last + 0.5) * STEP}px)` } : undefined}>
             <div className={pinned ? 'cs-stage is-pinned' : 'cs-stage'}>
                 <h2 className="cs-heading">Screens</h2>
 
@@ -122,7 +122,7 @@ export default function ProgressShowcase({ shape, screens }: Props) {
                 {!single && <p className="cs-caption" aria-live="polite">{current.caption}</p>}
             </div>
 
-            {pinned && <div ref={spacer} style={{ height: last * STEP }} aria-hidden="true"></div>}
+            {pinned && <div ref={spacer} style={{ height: (last + 0.5) * STEP }} aria-hidden="true"></div>}
 
             {zoomOpen && createPortal(
                 <div className="viewer" ref={viewerRef} role="dialog" aria-modal="true" tabIndex={-1}
