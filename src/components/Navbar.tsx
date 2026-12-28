@@ -39,7 +39,14 @@ export default function Navbar() {
                     </a>
                     <button className="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
                         aria-controls="sidebar" aria-label="Open menu">
-                        <span className="navbar-toggler-icon"></span>
+                        <svg className="nav-menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="3.5" cy="6" r="1.4" fill="currentColor" />
+                            <circle cx="3.5" cy="12" r="1.4" fill="currentColor" />
+                            <circle cx="3.5" cy="18" r="1.4" fill="currentColor" />
+                            <line x1="8" y1="6" x2="21" y2="6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            <line x1="8" y1="12" x2="21" y2="12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            <line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                        </svg>
                     </button>
                 </div>
             </nav>
@@ -51,7 +58,7 @@ export default function Navbar() {
                     <button type="button" className="btn-close sidebar-close d-xl-none" data-bs-dismiss="offcanvas"
                         data-bs-target="#sidebar" aria-label="Close menu"></button>
 
-                    <div className="text-center">
+                    <div className="text-center sidebar-profile">
                         <div className="sidebar-avatar">
                             <img src={asset('img/myPic.png')} alt="" />
                         </div>

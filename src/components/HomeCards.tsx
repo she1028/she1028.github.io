@@ -1,3 +1,4 @@
+import { EXPLORE_ITEMS } from '../data/home';
 import { CERTIFICATES } from '../data/journey';
 import { PROJECTS } from '../data/projects';
 import ShotScroller from './ShotScroller';
@@ -45,6 +46,29 @@ export default function HomeCards() {
                     </div>
                 </a>
             </div>
+
+            <nav className="home-explore" aria-label="Explore portfolio">
+                <div className="explore-head">
+                    <span className="explore-range">01–05</span>
+                    <span className="explore-kicker">Explore</span>
+                    <span className="explore-rule" aria-hidden="true"></span>
+                </div>
+                <ol className="explore-list">
+                    {EXPLORE_ITEMS.map((item) => (
+                        <li key={item.href}>
+                            <a className="explore-item" href={item.href}>
+                                <span className="explore-node" aria-hidden="true"></span>
+                                <span className="explore-copy">
+                                    <span className="explore-meta">{item.num} {item.label}</span>
+                                    <strong className="explore-title">{item.title}</strong>
+                                    <span className="explore-desc">{item.desc}</span>
+                                </span>
+                                <i className="bi bi-chevron-right explore-chevron" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </nav>
         </div>
     );
 }

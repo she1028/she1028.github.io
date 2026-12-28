@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { asset } from '../asset';
 import DailyDrivers from './DailyDrivers';
 import HomeCards from './HomeCards';
 import ResumeDialog from './ResumeDialog';
@@ -10,7 +11,11 @@ export default function Hero() {
         <header className="home" id="home">
             <div className="container">
                 <div className="home-top">
+                    <div className="home-portrait" aria-hidden="true">
+                        <img src={asset('img/myPic.png')} alt="" />
+                    </div>
                     <div>
+                        <p className="home-role-kicker">Front-End Developer</p>
                         <h1 className="home-title">Still learning. <span className="text-grad">Already building.</span></h1>
                         <p className="home-sub">A front-end developer who builds functional web and mobile solutions from design to deployment, with working experience in back-end services and databases.</p>
                     </div>
