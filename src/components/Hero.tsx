@@ -16,7 +16,9 @@ export default function Hero() {
                     </div>
                     {/* opens the viewer, the download button lives inside it */}
                     <button type="button" className="home-contact" onClick={() => setResumeOpen(true)}>
-                        <i className="bi bi-file-earmark-person" aria-hidden="true"></i> View Resume
+                        <i className="bi bi-file-earmark-person" aria-hidden="true"></i>
+                        <span>View Resume</span>
+                        <i className="bi bi-arrow-up-right home-contact-arrow" aria-hidden="true"></i>
                     </button>
                 </div>
 

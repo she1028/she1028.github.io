@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ComponentType } from 'react';
+import { useEffect, useLayoutEffect, useRef, type ComponentType } from 'react';
 import About from './components/About';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import CaseStudy from './components/CaseStudy';
@@ -41,17 +41,70 @@ export default function App() {
         main.current?.focus({ preventScroll: true });
     }, [page, caseId, moment]);
 
+    // tracks pointer position over glass cards for the subtle specular spotlight
+    useEffect(() => {
+        if (reduced || !window.matchMedia('(pointer: fine)').matches) return;
+        const CARD_SELECTOR = '.home-card, .bento-card, .fact-card, .cert-card, .quote-card, .contact-card';
+        let raf = 0;
+        let lastEvent: PointerEvent | null = null;
+        let activeCard: HTMLElement | null = null;
+
+        const update = () => {
+            raf = 0;
+            if (!lastEvent) return;
+            const target = lastEvent.target as Element | null;
+            const card = target?.closest<HTMLElement>(CARD_SELECTOR) ?? null;
+            if (activeCard && activeCard !== card) {
+                activeCard.style.removeProperty('--mx');
+                activeCard.style.removeProperty('--my');
+            }
+            activeCard = card;
+            if (card) {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${lastEvent.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${lastEvent.clientY - rect.top}px`);
+            }
+        };
+
+        const onMove = (e: PointerEvent) => {
+            lastEvent = e;
+            if (!raf) raf = requestAnimationFrame(update);
+        };
+
+        const onLeave = () => {
+            lastEvent = null;
+            if (activeCard) {
+                activeCard.style.removeProperty('--mx');
+                activeCard.style.removeProperty('--my');
+                activeCard = null;
+            }
+        };
+
+        document.addEventListener('pointermove', onMove, { passive: true });
+        document.documentElement.addEventListener('pointerleave', onLeave);
+        return () => {
+            if (raf) cancelAnimationFrame(raf);
+            if (activeCard) {
+                activeCard.style.removeProperty('--mx');
+                activeCard.style.removeProperty('--my');
+            }
+            document.removeEventListener('pointermove', onMove);
+            document.documentElement.removeEventListener('pointerleave', onLeave);
+        };
+    }, [reduced]);
+
     return (
         <>
             <div className="bg-particles" aria-hidden="true">
+                <div className="bg-aurora" aria-hidden="true" />
                 <Particles
-                    particleColors={['#ffffff', '#c282ff', '#ffffff']}
-                    particleCount={140}
+                    particleColors={['#e6e8f5', '#b789d4', '#8b7ec8']}
+                    particleCount={78}
                     particleSpread={14}
-                    speed={0.09}
-                    particleBaseSize={100}
-                    glow={0.5}
-                    twinkle={0.3}
+                    speed={0.05}
+                    particleBaseSize={76}
+                    glow={0.35}
+                    twinkle={0.22}
                     moveParticlesOnHover={false}
                     hoverEffect="repel"
                     sizeRandomness={1}
@@ -62,12 +115,12 @@ export default function App() {
                     particleHoverFactor={1}
                     hoverRadius={140}
                     drift="up"
-                    driftSpeed={0.5}
-                    alphaParticles={false}
+                    driftSpeed={0.3}
+                    alphaParticles={true}
                     disableRotation={false}
                     cameraDistance={20}
                     variation={0}
-                    opacity={1}
+                    opacity={0.55}
                     clickBurst={false}
                     intro={false}
                     lightMode={false}

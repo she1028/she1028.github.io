@@ -56,7 +56,11 @@ export default function Navbar() {
                             <img src={asset('img/myPic.png')} alt="" />
                         </div>
                         <p className="sidebar-name">Shella May Cuenca</p>
-                        <p className="sidebar-role">Front-End Developer · Open to OJT</p>
+                        <p className="sidebar-role">Front-End Developer</p>
+                        <p className="sidebar-status">
+                            <span className="status-dot" aria-hidden="true"></span>
+                            Open to OJT
+                        </p>
                     </div>
 
                     <nav aria-label="Sections" className="sidebar-nav">

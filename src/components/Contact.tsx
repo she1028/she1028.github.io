@@ -45,53 +45,67 @@ export default function Contact() {
             <div className="container">
                 <div className="row g-5 align-items-center">
                     <div className="col-lg-6">
+                        <span className="eyebrow">Available for OJT</span>
                         <h2 className="section-title">Looking for an intern?</h2>
                         <p className="lead-text mt-3">I'm currently looking for an <strong>OJT / internship</strong> in
                             front-end or web development. If your team has an opening, or you just want to talk about my
                             work, I'd love to hear from you.</p>
                     </div>
                     <div className="col-lg-6">
-                        <div className="quote-card mb-4">
-                            <p className="text-uppercase small fw-semibold mb-3"
-                                style={{ color: 'var(--text-soft)', letterSpacing: '0.03em' }}>What I'm looking for</p>
+                        <div className="quote-card mb-3">
+                            <p className="contact-kicker mb-3">What I'm looking for</p>
                             <ul className="looking-list">
-                                <li><i className="bi bi-briefcase"></i><span><strong>Role:</strong> Front-End / Web
+                                <li><i className="bi bi-briefcase" aria-hidden="true"></i><span><strong>Role:</strong> Front-End / Web
                                     Developer Intern</span></li>
-                                <li><i className="bi bi-clock-history"></i><span><strong>Required hours:</strong> 500
+                                <li><i className="bi bi-clock-history" aria-hidden="true"></i><span><strong>Required hours:</strong> 500
                                     hours</span></li>
                                 {/* TODO: OJT start date
                                 <li><i className="bi bi-calendar-event"></i><span><strong>Available from:</strong>
                                     Month Year</span></li> */}
-                                <li><i className="bi bi-geo-alt"></i><span><strong>Location:</strong> Malvar, Batangas
+                                <li><i className="bi bi-geo-alt" aria-hidden="true"></i><span><strong>Location:</strong> Malvar, Batangas
                                     (open to nearby areas)</span></li>
-                                <li><i className="bi bi-laptop"></i><span><strong>Setup:</strong> On-site, hybrid, or
+                                <li><i className="bi bi-laptop" aria-hidden="true"></i><span><strong>Setup:</strong> On-site, hybrid, or
                                     remote</span></li>
                             </ul>
                         </div>
                         <div className="contact-lines">
-                            <div className="contact-email-row">
-                                <a href={`mailto:${EMAIL}`} className="contact-line small">
-                                    <i className="bi bi-envelope me-2" aria-hidden="true"></i>{EMAIL}
+                            <div className="contact-card">
+                                <a href={`mailto:${EMAIL}`} className="contact-card-link">
+                                    <span className="home-card-icon contact-card-icon"><i className="bi bi-envelope" aria-hidden="true"></i></span>
+                                    <span className="contact-card-body">
+                                        <span className="stat-label">Email</span>
+                                        <span className="contact-line">{EMAIL}</span>
+                                    </span>
                                 </a>
-                                <button type="button" className="copy-email-btn" onClick={copyEmail}
-                                    aria-label={copied ? 'Email copied' : 'Copy email'} title="Copy email">
-                                    <i className={copied ? 'bi bi-check-lg' : 'bi bi-copy'} aria-hidden="true"></i>
-                                </button>
-                                {copied && <span className="copy-toast" aria-hidden="true">Copied</span>}
+                                <div className="contact-card-action">
+                                    {copied && <span className="copy-toast" aria-hidden="true">Copied</span>}
+                                    <button type="button" className="copy-email-btn" onClick={copyEmail}
+                                        aria-label={copied ? 'Email copied' : 'Copy email'} title="Copy email">
+                                        <i className={copied ? 'bi bi-check-lg' : 'bi bi-copy'} aria-hidden="true"></i>
+                                    </button>
+                                </div>
                                 <span className="visually-hidden" aria-live="polite">
                                     {copied ? 'Email copied to clipboard' : ''}
                                 </span>
                             </div>
-                            <p className="small">
-                                <a href="tel:+639319575334" className="contact-line">
-                                    <i className="bi bi-telephone me-2"></i>+63 931 957 5334
-                                </a>
-                            </p>
-                            <p className="small">
-                                <a href={LINKEDIN} target="_blank" rel="noopener" className="contact-line">
-                                    <i className="bi bi-linkedin me-2"></i>linkedin.com/in/shellamay-cuenca
-                                </a>
-                            </p>
+
+                            <a href="tel:+639319575334" className="contact-card contact-card-row">
+                                <span className="home-card-icon contact-card-icon"><i className="bi bi-telephone" aria-hidden="true"></i></span>
+                                <span className="contact-card-body">
+                                    <span className="stat-label">Phone</span>
+                                    <span className="contact-line">+63 931 957 5334</span>
+                                </span>
+                                <i className="bi bi-arrow-up-right contact-row-arrow" aria-hidden="true"></i>
+                            </a>
+
+                            <a href={LINKEDIN} target="_blank" rel="noopener" className="contact-card contact-card-row">
+                                <span className="home-card-icon contact-card-icon"><i className="bi bi-linkedin" aria-hidden="true"></i></span>
+                                <span className="contact-card-body">
+                                    <span className="stat-label">LinkedIn</span>
+                                    <span className="contact-line">linkedin.com/in/shellamay-cuenca</span>
+                                </span>
+                                <i className="bi bi-arrow-up-right contact-row-arrow" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
