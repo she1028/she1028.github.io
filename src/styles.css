@@ -2475,15 +2475,26 @@
          max-width: none;
      }
 
-     .reel-card-wrap { padding-bottom: 200px; }
+     .reel-card-wrap { padding-bottom: 195px; }
      /* stacked cards: the reel sits centered below the text */
      .pj-reel .reel {
-         right: calc(50% - 95px);
+         left: 0;
+         right: 0;
+         margin-inline: auto;
          top: auto;
-         bottom: 28px;
+         bottom: 22px;
          margin-top: 0;
-         width: 190px;
-         height: 107px;
+         width: min(268px, 76%);
+         height: auto;
+         aspect-ratio: 16 / 9;
+     }
+
+     .pj-reel .reel-item {
+         transform: rotate(-7deg) translate(-28px, 6px) scale(0.94);
+     }
+
+     .pj-reel .reel-item.is-front {
+         transform: rotate(4deg) translateX(12px);
      }
 
      .pj-wide {
@@ -4578,7 +4589,27 @@ html[data-contrast] .sidebar-badge {
     display: none;
 }
 
+@media (max-width: 1199.98px) {
+    .section,
+    #journey.section {
+        padding: 20px 0 56px;
+    }
+
+    .section-title {
+        margin-top: 0;
+    }
+}
+
 @media (max-width: 767.98px) {
+    .section,
+    #journey.section {
+        padding: 16px 0 48px;
+    }
+
+    .case {
+        padding-top: 24px;
+    }
+
     .sidebar-profile {
         display: none;
     }
