@@ -3981,7 +3981,8 @@ main > .page:has(> .case):not([hidden]) {
     font-weight: 700;
 }
 
-.cs-body .cs-heading + h3 {
+.cs-body .cs-heading + h3,
+.cs-body .visually-hidden + h3 {
     margin-top: 0;
 }
 
@@ -4017,7 +4018,7 @@ main > .page:has(> .case):not([hidden]) {
      /* room above the heading once pinned, the margin keeps the page gap the same */
      margin-top: -40px;
      padding: 64px 0 24px;
-     background: var(--bg-deep);
+     background: transparent;
  }
 
 .cs-line {

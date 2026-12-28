@@ -11,7 +11,6 @@ export default function About() {
             <div className="container">
                 <div className="row g-5 align-items-center">
                     <div className="col-lg-6">
-                        <span className="eyebrow">About me</span>
                         <h2 className="section-title">A student who learns by building</h2>
                         <p className="lead-text mt-3">I'm a <strong>4th-year Information Technology student</strong> at
                             the <strong>Polytechnic University of the Philippines – Santo Tomas</strong>, with a focus

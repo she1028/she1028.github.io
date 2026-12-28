@@ -98,13 +98,13 @@ export default function App() {
             <div className="bg-particles" aria-hidden="true">
                 <div className="bg-aurora" aria-hidden="true" />
                 <Particles
-                    particleColors={['#e6e8f5', '#b789d4', '#8b7ec8']}
-                    particleCount={78}
+                    particleColors={['#ffffff', '#d6a4ff', '#ffffff']}
+                    particleCount={120}
                     particleSpread={14}
-                    speed={0.05}
-                    particleBaseSize={76}
-                    glow={0.35}
-                    twinkle={0.22}
+                    speed={0.07}
+                    particleBaseSize={95}
+                    glow={0.5}
+                    twinkle={0.28}
                     moveParticlesOnHover={false}
                     hoverEffect="repel"
                     sizeRandomness={1}
@@ -115,12 +115,12 @@ export default function App() {
                     particleHoverFactor={1}
                     hoverRadius={140}
                     drift="up"
-                    driftSpeed={0.3}
-                    alphaParticles={true}
+                    driftSpeed={0.42}
+                    alphaParticles={false}
                     disableRotation={false}
                     cameraDistance={20}
                     variation={0}
-                    opacity={0.55}
+                    opacity={0.85}
                     clickBurst={false}
                     intro={false}
                     lightMode={false}

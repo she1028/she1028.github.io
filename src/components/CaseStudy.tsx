@@ -6,7 +6,7 @@ import ProgressShowcase from './ProgressShowcase';
 
 const SECTIONS = [
     { id: 'cs-overview', label: 'Overview' },
-    { id: 'cs-role', label: 'What I did' },
+    { id: 'cs-role', label: 'Process' },
     { id: 'cs-screens', label: 'Screens' },
 ];
 
@@ -99,12 +99,12 @@ export default function CaseStudy({ id }: { id: ProjectId }) {
                 </section>
 
                 <section id="cs-role">
-                    <h2 className="cs-heading">What I did</h2>
-                    <h3>The problem</h3>
+                    <h2 className="visually-hidden">Process</h2>
+                    <h3>Problem</h3>
                     <p>{study.problem}</p>
-                    <h3>My role</h3>
+                    <h3>Role</h3>
                     <p>{study.role}</p>
-                    <h3>My approach</h3>
+                    <h3>Approach</h3>
                     {study.approach.map((text) => <p key={text}>{text}</p>)}
                     {study.challenges && (
                         <>
@@ -113,12 +113,12 @@ export default function CaseStudy({ id }: { id: ProjectId }) {
                                 <div className="cs-challenge" key={c.title}>
                                     <h4>{c.title}</h4>
                                     <p><strong>Problem:</strong> {c.problem}</p>
-                                    <p><strong>What I did:</strong> {c.fix}</p>
+                                    <p><strong>Solution:</strong> {c.fix}</p>
                                 </div>
                             ))}
                         </>
                     )}
-                    <h3>The result</h3>
+                    <h3>Outcome</h3>
                     <p>{study.result}</p>
                 </section>
 
