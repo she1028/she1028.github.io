@@ -25,7 +25,7 @@ export interface CaseStudy {
 }
 
 const maizeScreen = (tab: string, img: string, caption: string, alt: string): Screen =>
-    ({ tab, src: asset(`img/projects/${img}.webp`), caption, alt });
+    ({ tab, src: asset(`img/projects/maizenex/${img}.webp`), caption, alt });
 
 const gallery = (id: ProjectId, tabs: string[]): Screen[] =>
     PROJECTS[id].gallery!.map((shot, i) => ({ ...shot, tab: tabs[i] }));
@@ -36,22 +36,25 @@ const cover = (id: ProjectId): Screen[] => {
 };
 
 const curraScreen = (tab: string, file: string, caption: string, alt: string): Screen =>
-    ({ tab, src: asset(`img/projects/${file}`), caption, alt });
+    ({ tab, src: asset(`img/projects/curra/${file}`), caption, alt });
 
-const webScreen = (tab: string, file: string, caption: string, alt: string): Screen =>
-    ({ tab, src: asset(`img/projects/${file}`), caption, alt });
+const webScreen = (folder: ProjectId, tab: string, file: string, caption: string, alt: string): Screen =>
+    ({ tab, src: asset(`img/projects/${folder}/${file}`), caption, alt });
 
 // the front page stays first, ahead of any newer screenshots
 const front = (id: ProjectId): Screen => ({ ...cover(id)[0], tab: 'Home', caption: 'Front page' });
 
 const curraScreens: Screen[] = [
-    curraScreen('Log in', 'curra-login.png', 'Log in to your account', 'Curra log in page with email and password fields'),
-    curraScreen('Dashboard', 'curra-dashboard-v2.png', 'Dashboard: savings, expenses, income, and money flow', 'Curra dashboard with savings, expenses, and income cards above a money flow chart'),
-    curraScreen('Income', 'curra-income.webp', 'Income: add money in and review past entries', 'Curra income page with an add income form and a list of entries'),
-    curraScreen('Savings', 'curra-savings-v2.png', 'Savings: add to savings and see how it grew', 'Curra savings page with totals, an add to savings form, and a monthly chart'),
-    curraScreen('Expenses', 'curra-expenses.webp', 'Daily expense tracker: a week strip, categories, and a daily receipt', 'Curra daily expense tracker with a week strip, an add expense form, and a receipt'),
-    curraScreen('Shared', 'curra-savings.webp', 'Shared savings: members log what they put aside toward one goal', 'Curra shared savings page with the total saved, a progress bar, and members'),
-    curraScreen('Currency', 'curra-currency.webp', 'Currency: a converter and exchange rate trends', 'Curra currency page with a converter and a 30 day exchange rate chart'),
+    curraScreen('Log in', 'curra-login.jpg', 'Log in to your account', 'Curra log in page with email and password fields'),
+    curraScreen('Overview', 'curra-overview.jpg', 'Overview: savings, expenses, income, today at a glance, and money flow', 'Curra overview dashboard with savings, expenses, and income cards above a monthly money flow chart'),
+    curraScreen('Transactions', 'curra-transactions.jpg', 'Transactions: searchable timeline with category filters, spending breakdown, and CSV export', 'Curra transactions page with money in, money out, savings moves, search filters, and a timeline'),
+    curraScreen('Income', 'curra-income.jpg', 'Income: add money in and review past entries', 'Curra income page with remaining income cards, an add income form, and past entries'),
+    curraScreen('Expenses', 'curra-expenses.jpg', 'Daily expense tracker: a week strip, categories, and a daily receipt', 'Curra daily expense tracker with a 7-day strip, an add expense form, and a daily receipt card'),
+    curraScreen('Savings', 'curra-savings.jpg', 'Savings: add to savings and track how it grew over time', 'Curra savings page with total savings, an add to savings form, and a monthly growth chart'),
+    curraScreen('Reports', 'curra-reports.jpg', 'Reports: income vs. expenses chart, spending by category, and PDF export', 'Curra reports page with total income and expenses, a comparison chart, and category breakdown'),
+    curraScreen('Currency', 'curra-currency.jpg', 'Currency: display preference, live converter, and 30-day exchange rate trends', 'Curra currency page with a converter and a 30-day USD to PHP exchange rate trend chart'),
+    curraScreen('Settings', 'curra-settings.jpg', 'Settings: switch appearance theme and choose which pages appear in the side menu', 'Curra settings page with a theme selector and sidebar menu toggles'),
+    curraScreen('Profile', 'curra-profile.jpg', 'Profile: manage account details and update password', 'Curra profile page with account summary, personal info form, and password update fields'),
 ];
 
 export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
@@ -196,10 +199,10 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         result: 'A live, data-driven Renaissance art gallery website featuring framed painting and sculpture collections and a master artists directory—an early project that taught me the value of separating content from layout.',
         shape: 'wide',
         screens: [
-            webScreen('Home', 'renaissance-hero.webp', 'Front page with a featured painting', 'Renaissance Gallery front page with a headline and Saint George and the Dragon in a gold frame'),
-            webScreen('Paintings', 'renaissance-paintings.webp', 'On the wall: paintings in framed cards', 'Renaissance Gallery paintings section with four framed paintings and their titles'),
-            webScreen('Sculpture', 'renaissance-sculpture.webp', 'Sculpture: details for each work', 'Renaissance Gallery sculpture section with four framed sculptures, artists, dates, and materials'),
-            webScreen('The masters', 'renaissance-masters.webp', 'The masters and footer', 'Renaissance Gallery footer with a list of master artists and their years'),
+            webScreen('renaissance', 'Home', 'renaissance-hero.webp', 'Front page with a featured painting', 'Renaissance Gallery front page with a headline and Saint George and the Dragon in a gold frame'),
+            webScreen('renaissance', 'Paintings', 'renaissance-paintings.webp', 'On the wall: paintings in framed cards', 'Renaissance Gallery paintings section with four framed paintings and their titles'),
+            webScreen('renaissance', 'Sculpture', 'renaissance-sculpture.webp', 'Sculpture: details for each work', 'Renaissance Gallery sculpture section with four framed sculptures, artists, dates, and materials'),
+            webScreen('renaissance', 'The masters', 'renaissance-masters.webp', 'The masters and footer', 'Renaissance Gallery footer with a list of master artists and their years'),
         ],
     },
     ipad: {
@@ -218,10 +221,10 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         result: "A live, responsive product landing page inspired by Apple's iPad Air showcase—an early front-end exercise in typography, visual pacing, and clean Bootstrap layout design.",
         shape: 'wide',
         screens: [
-            webScreen('Hero', 'ipad-hero.webp', 'Hero with the product name and calls to action', 'iPad Air product page hero with a large title and Buy Now and Explore features buttons'),
-            webScreen('Specs', 'ipad-specs.webp', 'Key specs: display, chip, camera, storage', 'iPad Air product page showing an iPad above four key specs: display, M3 chip, camera, and storage'),
-            webScreen('Closer look', 'ipad-closer-look.webp', 'Take a closer look: models and display cards', 'iPad Air product page with Models and Liquid Retina Display cards'),
-            webScreen('Buy', 'ipad-cta.webp', 'Closing call to action and footer', 'iPad Air product page closing banner reading Find your iPad Air, above the footer'),
+            webScreen('ipad', 'Hero', 'ipad-hero.webp', 'Hero with the product name and calls to action', 'iPad Air product page hero with a large title and Buy Now and Explore features buttons'),
+            webScreen('ipad', 'Specs', 'ipad-specs.webp', 'Key specs: display, chip, camera, storage', 'iPad Air product page showing an iPad above four key specs: display, M3 chip, camera, and storage'),
+            webScreen('ipad', 'Closer look', 'ipad-closer-look.webp', 'Take a closer look: models and display cards', 'iPad Air product page with Models and Liquid Retina Display cards'),
+            webScreen('ipad', 'Buy', 'ipad-cta.webp', 'Closing call to action and footer', 'iPad Air product page closing banner reading Find your iPad Air, above the footer'),
         ],
     },
 };

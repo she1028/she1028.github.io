@@ -3,8 +3,8 @@ import type { ProjectId } from '../data/projects';
 import { asset } from '../asset';
 
 const ITEMS: { id: ProjectId; name: string; summary: string; img: string }[] = [
-    { id: 'renaissance', name: 'Renaissance Gallery', summary: 'Data-driven art gallery', img: asset('img/projects/renaissance.jpg') },
-    { id: 'recimeals', name: 'ReciMeals', summary: 'Recipe API search & meal guide', img: asset('img/projects/recimeals.jpg') },
+    { id: 'renaissance', name: 'Renaissance Gallery', summary: 'Data-driven art gallery', img: asset('img/projects/renaissance/renaissance.jpg') },
+    { id: 'recimeals', name: 'ReciMeals', summary: 'Recipe API search & meal guide', img: asset('img/projects/recimeals/recimeals.jpg') },
 ];
 
 export default function ReelCard() {

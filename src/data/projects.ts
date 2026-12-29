@@ -54,11 +54,16 @@ const projects = {
         ],
         tags: ['HTML5/CSS3', 'JavaScript', 'Bootstrap', 'Chart.js', 'Supabase', 'PostgreSQL'],
         gallery: [
-            { src: asset('img/projects/curra-login.png'), caption: 'Log in to your account', alt: 'Curra log in page with email and password fields' },
-            { src: asset('img/projects/curra-dashboard-v2.png'), caption: 'Dashboard: savings, this month\'s expenses and income, and a money flow chart', alt: 'Curra dashboard with savings, expenses, and income cards above a monthly money flow chart' },
-            { src: asset('img/projects/curra-expenses.webp'), caption: 'Daily expense tracker: a week strip, categories, and a daily receipt', alt: 'Curra daily expense tracker with a week strip, an add expense form, and a receipt' },
-            { src: asset('img/projects/curra-savings.webp'), caption: 'Shared savings: members log what they put aside toward one goal', alt: 'Curra shared savings page with the total saved, a progress bar, and members' },
-            { src: asset('img/projects/curra-currency.webp'), caption: 'Currency: a converter and exchange rate trends', alt: 'Curra currency page with a converter and a 30 day exchange rate chart' }
+            { src: asset('img/projects/curra/curra-login.jpg'), caption: 'Log in to your account', alt: 'Curra log in page with email and password fields' },
+            { src: asset('img/projects/curra/curra-overview.jpg'), caption: 'Overview: savings, expenses, income, today at a glance, and money flow', alt: 'Curra overview dashboard with savings, expenses, and income cards above a monthly money flow chart' },
+            { src: asset('img/projects/curra/curra-transactions.jpg'), caption: 'Transactions: searchable timeline with category filters, spending breakdown, and CSV export', alt: 'Curra transactions page with money in, money out, savings moves, search filters, and a timeline' },
+            { src: asset('img/projects/curra/curra-income.jpg'), caption: 'Income: add money in and review past entries', alt: 'Curra income page with remaining income cards, an add income form, and past entries' },
+            { src: asset('img/projects/curra/curra-expenses.jpg'), caption: 'Daily expense tracker: a week strip, categories, and a daily receipt', alt: 'Curra daily expense tracker with a 7-day strip, an add expense form, and a daily receipt card' },
+            { src: asset('img/projects/curra/curra-savings.jpg'), caption: 'Savings: add to savings and track how it grew over time', alt: 'Curra savings page with total savings, an add to savings form, and a monthly growth chart' },
+            { src: asset('img/projects/curra/curra-reports.jpg'), caption: 'Reports: income vs. expenses chart, spending by category, and PDF export', alt: 'Curra reports page with total income and expenses, a comparison chart, and category breakdown' },
+            { src: asset('img/projects/curra/curra-currency.jpg'), caption: 'Currency: display preference, live converter, and 30-day exchange rate trends', alt: 'Curra currency page with a converter and a 30-day USD to PHP exchange rate trend chart' },
+            { src: asset('img/projects/curra/curra-settings.jpg'), caption: 'Settings: switch appearance theme and choose which pages appear in the side menu', alt: 'Curra settings page with a theme selector and sidebar menu toggles' },
+            { src: asset('img/projects/curra/curra-profile.jpg'), caption: 'Profile: manage account details and update password', alt: 'Curra profile page with account summary, personal info form, and password update fields' }
         ],
         links: [{ label: 'Live site', href: 'https://she1028.github.io/Curra/', icon: 'box-arrow-up-right' }]
     },
@@ -74,9 +79,9 @@ const projects = {
         ],
         tags: ['PHP', 'CSS3', 'JavaScript', 'Bootstrap', 'Email Integration', 'MySQL'],
         gallery: [
-            { src: asset('img/projects/ymzm-home.webp'), caption: 'Homepage: catering and event rentals', alt: 'YMZM Catering homepage with the headline Good food, beautifully served' },
-            { src: asset('img/projects/ymzm-menu.webp'), caption: 'Food menu highlights', alt: 'YMZM food menu section with Chicken Adobo, Garlic Butter Shrimp, Lumpiang Sariwa, and Onion Rings' },
-            { src: asset('img/projects/ymzm-rentals.webp'), caption: 'Event rentals by category', alt: 'YMZM rentals section with tenting, chairs, tableware, and decorations' }
+            { src: asset('img/projects/ymzm/ymzm-home.webp'), caption: 'Homepage: catering and event rentals', alt: 'YMZM Catering homepage with the headline Good food, beautifully served' },
+            { src: asset('img/projects/ymzm/ymzm-menu.webp'), caption: 'Food menu highlights', alt: 'YMZM food menu section with Chicken Adobo, Garlic Butter Shrimp, Lumpiang Sariwa, and Onion Rings' },
+            { src: asset('img/projects/ymzm/ymzm-rentals.webp'), caption: 'Event rentals by category', alt: 'YMZM rentals section with tenting, chairs, tableware, and decorations' }
         ],
         links: [{ label: 'View code', href: 'https://github.com/she1028/YMZM', icon: 'github' }]
     },
@@ -87,12 +92,12 @@ const projects = {
         desc: 'A travel site for El Nido with a photo gallery, tour packages you can filter by tour type, guides to the top spots, and an embedded Google Map.',
         points: [],
         tags: ['HTML', 'CSS', 'Bootstrap', 'JavaScript'],
-        img: asset('img/projects/elnido.jpg'), alt: 'El Nido website hero',
+        img: asset('img/projects/elnido/elnido.jpg'), alt: 'El Nido website hero',
         gallery: [
-            { src: asset('img/projects/elnido-packages.png'), caption: 'Tour packages you can filter by tour type', alt: 'El Nido tour packages list with filter buttons and prices per person' },
-            { src: asset('img/projects/elnido-spots.webp'), caption: 'Top spots: overview, activities, and location', alt: 'El Nido top spots page showing Big Lagoon with its activities and address' },
-            { src: asset('img/projects/elnido-explore.webp'), caption: 'Explore more places in the Philippines', alt: 'Explore More section with Hundred Islands, Baguio, Tagaytay, and Banaue cards' },
-            { src: asset('img/projects/elnido-map.png'), caption: 'Location map with an embedded Google Map', alt: 'Location Map section with an embedded Google Map of El Nido, Palawan' }
+            { src: asset('img/projects/elnido/elnido-packages.png'), caption: 'Tour packages you can filter by tour type', alt: 'El Nido tour packages list with filter buttons and prices per person' },
+            { src: asset('img/projects/elnido/elnido-spots.webp'), caption: 'Top spots: overview, activities, and location', alt: 'El Nido top spots page showing Big Lagoon with its activities and address' },
+            { src: asset('img/projects/elnido/elnido-explore.webp'), caption: 'Explore more places in the Philippines', alt: 'Explore More section with Hundred Islands, Baguio, Tagaytay, and Banaue cards' },
+            { src: asset('img/projects/elnido/elnido-map.png'), caption: 'Location map with an embedded Google Map', alt: 'Location Map section with an embedded Google Map of El Nido, Palawan' }
         ],
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/ElNido/', icon: 'box-arrow-up-right' },
@@ -106,12 +111,12 @@ const projects = {
         desc: 'A recipe website with breakfast, lunch and dinner, and dessert categories, a recipe search page, and pages for each recipe.',
         points: [],
         tags: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'API Integration'],
-        img: asset('img/projects/recimeals.jpg'), alt: 'ReciMeals website hero',
+        img: asset('img/projects/recimeals/recimeals.jpg'), alt: 'ReciMeals website hero',
         gallery: [
-            { src: asset('img/projects/recimeals-about.png'), caption: 'About: recipes grouped by meal', alt: 'ReciMeals about section with Breakfast, Lunch and Dinner, and Desserts and Snacks boxes' },
-            { src: asset('img/projects/recimeals-categories.webp'), caption: 'Food categories in a photo strip', alt: 'ReciMeals food categories strip with one dish highlighted in color' },
-            { src: asset('img/projects/recimeals-search.webp'), caption: 'Search by category or meal name', alt: 'ReciMeals search results for cake showing four recipe cards' },
-            { src: asset('img/projects/recimeals-recipe.webp'), caption: 'Recipe page with instructions and ingredients', alt: 'ReciMeals apple cake recipe page with category, area, instructions, and ingredients' }
+            { src: asset('img/projects/recimeals/recimeals-about.png'), caption: 'About: recipes grouped by meal', alt: 'ReciMeals about section with Breakfast, Lunch and Dinner, and Desserts and Snacks boxes' },
+            { src: asset('img/projects/recimeals/recimeals-categories.webp'), caption: 'Food categories in a photo strip', alt: 'ReciMeals food categories strip with one dish highlighted in color' },
+            { src: asset('img/projects/recimeals/recimeals-search.webp'), caption: 'Search by category or meal name', alt: 'ReciMeals search results for cake showing four recipe cards' },
+            { src: asset('img/projects/recimeals/recimeals-recipe.webp'), caption: 'Recipe page with instructions and ingredients', alt: 'ReciMeals apple cake recipe page with category, area, instructions, and ingredients' }
         ],
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/ReciMeals/', icon: 'box-arrow-up-right' },
@@ -125,7 +130,7 @@ const projects = {
         desc: 'An art gallery site showcasing Renaissance paintings and sculptures, with artwork details loaded from a JavaScript data file.',
         points: [],
         tags: ['HTML', 'CSS', 'Bootstrap', 'JavaScript'],
-        img: asset('img/projects/renaissance.jpg'), alt: 'Renaissance Gallery hero',
+        img: asset('img/projects/renaissance/renaissance.jpg'), alt: 'Renaissance Gallery hero',
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/Renaissance_Gallery/', icon: 'box-arrow-up-right' },
             { label: 'View code', href: 'https://github.com/she1028/Renaissance_Gallery', icon: 'github' }
@@ -138,7 +143,7 @@ const projects = {
         desc: "A product landing page in the style of Apple's iPad Air page, with a hero video, feature sections, and tech specs.",
         points: [],
         tags: ['HTML', 'CSS', 'Bootstrap'],
-        img: asset('img/projects/ipad-air.jpg'), alt: 'iPad Air product page hero',
+        img: asset('img/projects/ipad/ipad-air.jpg'), alt: 'iPad Air product page hero',
         links: [
             { label: 'Live site', href: 'https://she1028.github.io/Apple_iPad_Air/', icon: 'box-arrow-up-right' },
             { label: 'View code', href: 'https://github.com/she1028/Apple_iPad_Air', icon: 'github' }

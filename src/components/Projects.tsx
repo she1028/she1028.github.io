@@ -92,7 +92,7 @@ export default function Projects() {
                                 </div>
                                 <div className="pj-phones">
                                     {MAIZE_PHONES.map((img) => (
-                                        <img className="pj-phone" src={asset(`img/projects/${img}.webp`)} alt="" loading="lazy"
+                                        <img className="pj-phone" src={asset(`img/projects/maizenex/${img}.webp`)} alt="" loading="lazy"
                                             key={img} />
                                     ))}
                                 </div>
@@ -113,7 +113,7 @@ export default function Projects() {
                                 {EARLY.map((p) => (
                                     <article className="bento-card bento-row" key={p.id}>
                                         <img className={p.thumb ? 'row-thumb ' + p.thumb : 'row-thumb'}
-                                            src={asset(`img/projects/${p.img}.jpg`)} alt="" loading="lazy" />
+                                            src={asset(`img/projects/${p.id}/${p.img}.jpg`)} alt="" loading="lazy" />
                                         <div className="row-text">
                                             <h3 className="row-title">{p.title}</h3>
                                             <p className="bento-kicker">{p.kicker ?? 'Early project'}</p>

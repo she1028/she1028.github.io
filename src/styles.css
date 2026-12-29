@@ -1032,7 +1032,10 @@
      align-self: flex-end;
  }
 
- .scroller-home .scroll-strip,
+ .scroller-home .scroll-strip {
+     --scroll-time: 48s;
+ }
+
  .scroller-bottom .scroll-strip {
      --scroll-time: 24s;
  }
@@ -2284,7 +2287,7 @@
  }
 
  .scroller-side .scroll-strip {
-     --scroll-time: 8s;
+     --scroll-time: 16s;
  }
 
  .scroller-side .shot-set {
@@ -4196,6 +4199,25 @@ main > .page:has(> .case):not([hidden]) {
     .cs-mobile-step {
         display: block;
     }
+}
+
+/* eight or more points on tablet/narrow widths or large text: avoid crowding labels */
+@media (max-width: 960px) {
+    .cs-line:has(button:nth-of-type(8)) .cs-tab-label {
+        display: none;
+    }
+
+    .cs-line:has(button:nth-of-type(8)) + .cs-mobile-step {
+        display: block;
+    }
+}
+
+html:is([data-text-size="1"], [data-text-size="2"]) .cs-line:has(button:nth-of-type(8)) .cs-tab-label {
+    display: none;
+}
+
+html:is([data-text-size="1"], [data-text-size="2"]) .cs-line:has(button:nth-of-type(8)) + .cs-mobile-step {
+    display: block;
 }
 
  .cs-screen {
