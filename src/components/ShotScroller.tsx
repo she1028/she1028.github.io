@@ -22,7 +22,7 @@ export default function ShotScroller({ position, shots = [], fill = false, capti
                         {shots.map((shot) => (
                             <div className="shot-frame" key={shot.src}>
                                 <div className="browser-dots"><span></span><span></span><span></span></div>
-                                <img src={shot.src} alt="" loading="lazy" />
+                                <img src={shot.src} alt="" loading="lazy" decoding="async" />
                             </div>
                         ))}
                     </div>

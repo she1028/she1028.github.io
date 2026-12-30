@@ -45,16 +45,16 @@ const webScreen = (folder: ProjectId, tab: string, file: string, caption: string
 const front = (id: ProjectId): Screen => ({ ...cover(id)[0], tab: 'Home', caption: 'Front page' });
 
 const curraScreens: Screen[] = [
-    curraScreen('Log in', 'curra-login.jpg', 'Log in to your account', 'Curra log in page with email and password fields'),
-    curraScreen('Overview', 'curra-overview.jpg', 'Overview: savings, expenses, income, today at a glance, and money flow', 'Curra overview dashboard with savings, expenses, and income cards above a monthly money flow chart'),
-    curraScreen('Transactions', 'curra-transactions.jpg', 'Transactions: searchable timeline with category filters, spending breakdown, and CSV export', 'Curra transactions page with money in, money out, savings moves, search filters, and a timeline'),
-    curraScreen('Income', 'curra-income.jpg', 'Income: add money in and review past entries', 'Curra income page with remaining income cards, an add income form, and past entries'),
-    curraScreen('Expenses', 'curra-expenses.jpg', 'Daily expense tracker: a week strip, categories, and a daily receipt', 'Curra daily expense tracker with a 7-day strip, an add expense form, and a daily receipt card'),
-    curraScreen('Savings', 'curra-savings.jpg', 'Savings: add to savings and track how it grew over time', 'Curra savings page with total savings, an add to savings form, and a monthly growth chart'),
-    curraScreen('Reports', 'curra-reports.jpg', 'Reports: income vs. expenses chart, spending by category, and PDF export', 'Curra reports page with total income and expenses, a comparison chart, and category breakdown'),
-    curraScreen('Currency', 'curra-currency.jpg', 'Currency: display preference, live converter, and 30-day exchange rate trends', 'Curra currency page with a converter and a 30-day USD to PHP exchange rate trend chart'),
-    curraScreen('Settings', 'curra-settings.jpg', 'Settings: switch appearance theme and choose which pages appear in the side menu', 'Curra settings page with a theme selector and sidebar menu toggles'),
-    curraScreen('Profile', 'curra-profile.jpg', 'Profile: manage account details and update password', 'Curra profile page with account summary, personal info form, and password update fields'),
+    curraScreen('Log in', 'curra-login.webp', 'Log in to your account', 'Curra log in page with email and password fields'),
+    curraScreen('Overview', 'curra-overview.webp', 'Overview: savings, expenses, income, today at a glance, and money flow', 'Curra overview dashboard with savings, expenses, and income cards above a monthly money flow chart'),
+    curraScreen('Transactions', 'curra-transactions.webp', 'Transactions: searchable timeline with category filters, spending breakdown, and CSV export', 'Curra transactions page with money in, money out, savings moves, search filters, and a timeline'),
+    curraScreen('Income', 'curra-income.webp', 'Income: add money in and review past entries', 'Curra income page with remaining income cards, an add income form, and past entries'),
+    curraScreen('Expenses', 'curra-expenses.webp', 'Daily expense tracker: a week strip, categories, and a daily receipt', 'Curra daily expense tracker with a 7-day strip, an add expense form, and a daily receipt card'),
+    curraScreen('Savings', 'curra-savings.webp', 'Savings: add to savings and track how it grew over time', 'Curra savings page with total savings, an add to savings form, and a monthly growth chart'),
+    curraScreen('Reports', 'curra-reports.webp', 'Reports: income vs. expenses chart, spending by category, and PDF export', 'Curra reports page with total income and expenses, a comparison chart, and category breakdown'),
+    curraScreen('Currency', 'curra-currency.webp', 'Currency: display preference, live converter, and 30-day exchange rate trends', 'Curra currency page with a converter and a 30-day USD to PHP exchange rate trend chart'),
+    curraScreen('Settings', 'curra-settings.webp', 'Settings: switch appearance theme and choose which pages appear in the side menu', 'Curra settings page with a theme selector and sidebar menu toggles'),
+    curraScreen('Profile', 'curra-profile.webp', 'Profile: manage account details and update password', 'Curra profile page with account summary, personal info form, and password update fields'),
 ];
 
 export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
@@ -164,7 +164,7 @@ export const CASE_STUDIES: Record<ProjectId, CaseStudy> = {
         ],
         result: 'A live, responsive travel website for El Nido, Palawan that pairs destination photography and spot guides with interactive tour package filtering and an embedded location map.',
         shape: 'wide',
-        screens: [front('elnido'), ...gallery('elnido', ['Packages', 'Top spots', 'Explore', 'Location'])],
+        screens: [front('elnido'), ...gallery('elnido', ['About', 'Gallery', 'Packages', 'Top spots', 'Explore', 'Location'])],
     },
     recimeals: {
         name: 'ReciMeals',

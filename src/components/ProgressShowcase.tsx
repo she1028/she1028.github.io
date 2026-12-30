@@ -15,6 +15,7 @@ interface Props {
 
 export default function ProgressShowcase({ shape, screens }: Props) {
     const [index, setIndex] = useState(0);
+    const [loaded, setLoaded] = useState<Set<number>>(() => new Set(screens.length > 1 ? [0, 1] : [0]));
     const [zoomOpen, setZoomOpen] = useState(false);
     const track = useRef<HTMLDivElement>(null);
     const spacer = useRef<HTMLDivElement>(null);
@@ -28,6 +29,16 @@ export default function ProgressShowcase({ shape, screens }: Props) {
     const current = screens[index];
 
     useFocusTrap(zoomOpen, viewerRef, () => setZoomOpen(false));
+
+    useEffect(() => {
+        const needed = [index, (index + 1) % screens.length, (index - 1 + screens.length) % screens.length];
+        setLoaded((prev) => {
+            if (needed.every((n) => prev.has(n))) return prev;
+            const next = new Set(prev);
+            needed.forEach((n) => next.add(n));
+            return next;
+        });
+    }, [index, screens.length]);
 
     // measured, so it still matches when the text size setting zooms the page
     const stepSize = () => (spacer.current ? spacer.current.getBoundingClientRect().height / (last + 0.5) : STEP);
@@ -113,10 +124,14 @@ export default function ProgressShowcase({ shape, screens }: Props) {
 
                 <button className={'cs-screen is-' + shape + (single ? ' is-single' : '')} type="button"
                     aria-label={'Enlarge: ' + current.alt} onClick={() => setZoomOpen(true)}>
-                    {screens.map((screen, i) => (
-                        <img key={screen.src} src={screen.src} alt={i === index ? screen.alt : ''}
-                            className={i === index ? 'is-active' : undefined} />
-                    ))}
+                    {screens.map((screen, i) =>
+                        i === index || loaded.has(i) ? (
+                            <img key={screen.src} src={screen.src} alt={i === index ? screen.alt : ''}
+                                decoding="async"
+                                fetchPriority={i === 0 ? 'high' : undefined}
+                                className={i === index ? 'is-active' : undefined} />
+                        ) : null
+                    )}
                 </button>
 
                 {!single && <p className="cs-caption" aria-live="polite">{current.caption}</p>}
@@ -132,7 +147,7 @@ export default function ProgressShowcase({ shape, screens }: Props) {
                         <i className="bi bi-x-lg" aria-hidden="true"></i>
                     </button>
                     <div className="viewer-stage" onClick={(e) => { if (e.target === e.currentTarget) setZoomOpen(false); }}>
-                        <img src={current.src} alt={current.alt} />
+                        <img src={current.src} alt={current.alt} decoding="async" />
                         {!single && (
                             <>
                                 <button type="button" className="viewer-nav is-prev" aria-label="Previous screen"

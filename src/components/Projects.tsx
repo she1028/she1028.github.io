@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { PROJECTS, type ProjectId } from '../data/projects';
+import { CURRA_PREVIEW, PROJECTS, type ProjectId } from '../data/projects';
 import CreativeGallery from './CreativeGallery';
 import ReelCard from './ReelCard';
 import ShotScroller from './ShotScroller';
 import { asset } from '../asset';
 
 const EARLY: { id: ProjectId; title: string; desc: string; img: string; kicker?: string; thumb?: string }[] = [
-    { id: 'elnido', title: 'El Nido, Palawan', desc: 'Tour packages and guides', img: 'elnido', kicker: 'Travel website' },
+    { id: 'renaissance', title: 'Renaissance Gallery', desc: 'Data-driven art gallery', img: 'renaissance' },
     { id: 'ipad', title: 'iPad Air Product Page', desc: 'Landing page with hero video', img: 'ipad-air' },
 ];
 
@@ -93,7 +93,7 @@ export default function Projects() {
                                 <div className="pj-phones">
                                     {MAIZE_PHONES.map((img) => (
                                         <img className="pj-phone" src={asset(`img/projects/maizenex/${img}.webp`)} alt="" loading="lazy"
-                                            key={img} />
+                                            decoding="async" key={img} />
                                     ))}
                                 </div>
                                 {hit('maizenex', 'MaizeNex')}
@@ -113,7 +113,7 @@ export default function Projects() {
                                 {EARLY.map((p) => (
                                     <article className="bento-card bento-row" key={p.id}>
                                         <img className={p.thumb ? 'row-thumb ' + p.thumb : 'row-thumb'}
-                                            src={asset(`img/projects/${p.id}/${p.img}.jpg`)} alt="" loading="lazy" />
+                                            src={asset(`img/projects/${p.id}/${p.img}.webp`)} alt="" loading="lazy" decoding="async" />
                                         <div className="row-text">
                                             <h3 className="row-title">{p.title}</h3>
                                             <p className="bento-kicker">{p.kicker ?? 'Early project'}</p>
@@ -131,7 +131,7 @@ export default function Projects() {
                                     {/* <p className="bento-kicker">Full-stack web app</p> */}
                                     <p className="bento-desc">Personal project finance tracker</p>
                                 </div>
-                                <ShotScroller position="scroller-side" shots={PROJECTS.curra.gallery} fill />
+                                <ShotScroller position="scroller-side" shots={CURRA_PREVIEW} fill />
                                 {hit('curra', 'Curra')}
                             </article>
 

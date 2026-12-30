@@ -1,6 +1,6 @@
 import { EXPLORE_ITEMS } from '../data/home';
 import { CERTIFICATES } from '../data/journey';
-import { PROJECTS } from '../data/projects';
+import { CURRA_PREVIEW } from '../data/projects';
 import ShotScroller from './ShotScroller';
 
 function CardHead({ icon, title, desc }: { icon: string; title: string; desc?: string }) {
@@ -21,7 +21,7 @@ export default function HomeCards() {
                 <a className="home-card home-card-wide" href="#projects">
                     <CardHead icon="folder2-open" title="Projects"
                         desc="From interface design to working applications." />
-                    <ShotScroller position="scroller-home" shots={PROJECTS.curra.gallery}
+                    <ShotScroller position="scroller-home" shots={CURRA_PREVIEW}
                         caption="Featuring Curra, a financial tracker web application" />
                 </a>
 

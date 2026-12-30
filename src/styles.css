@@ -1033,7 +1033,7 @@
  }
 
  .scroller-home .scroll-strip {
-     --scroll-time: 48s;
+     --scroll-time: 24s;
  }
 
  .scroller-bottom .scroll-strip {
@@ -2001,10 +2001,10 @@
  /* mid-width reel cards get a slightly smaller reel so it stays inside the card */
 @container reel (max-width: 580px) {
     .pj-reel .reel {
-        right: calc(23% - 95px);
-        margin-top: -53px;
-        width: 190px;
-        height: 107px;
+        right: calc(23% - 100px);
+        margin-top: -46px;
+        width: 200px;
+        height: 92px;
     }
 }
 
@@ -2019,10 +2019,10 @@
      }
 
      .pj-reel .reel {
-         right: calc(25% - 80px);
-         margin-top: -45px;
-         width: 160px;
-         height: 90px;
+         right: calc(25% - 84px);
+         margin-top: -39px;
+         width: 168px;
+         height: 78px;
      }
 
      .pj-reel .reel-item {
@@ -2287,7 +2287,7 @@
  }
 
  .scroller-side .scroll-strip {
-     --scroll-time: 16s;
+     --scroll-time: 8s;
  }
 
  .scroller-side .shot-set {
@@ -2417,11 +2417,11 @@
  .reel {
      position: absolute;
      /* centered in the space to the right of the text (the text takes 54%) */
-     right: calc(23% - 125px);
+     right: calc(23% - 130px);
      top: 50%;
-     margin-top: -70px;
-     width: 250px;
-     height: 140px;
+     margin-top: -60px;
+     width: 260px;
+     height: 120px;
  }
 
  .reel-item {
@@ -2511,7 +2511,7 @@
          max-width: none;
      }
 
-     .reel-card-wrap { padding-bottom: 195px; }
+     .reel-card-wrap { padding-bottom: 165px; }
      /* stacked cards: the reel sits centered below the text */
      .pj-reel .reel {
          left: 0;
@@ -2522,7 +2522,7 @@
          margin-top: 0;
          width: min(268px, 76%);
          height: auto;
-         aspect-ratio: 16 / 9;
+         aspect-ratio: 1400 / 647;
      }
 
      .pj-reel .reel-item {
@@ -4201,22 +4201,22 @@ main > .page:has(> .case):not([hidden]) {
     }
 }
 
-/* eight or more points on tablet/narrow widths or large text: avoid crowding labels */
+/* seven or more points on tablet/narrow widths or large text: avoid crowding labels */
 @media (max-width: 960px) {
-    .cs-line:has(button:nth-of-type(8)) .cs-tab-label {
+    .cs-line:has(button:nth-of-type(7)) .cs-tab-label {
         display: none;
     }
 
-    .cs-line:has(button:nth-of-type(8)) + .cs-mobile-step {
+    .cs-line:has(button:nth-of-type(7)) + .cs-mobile-step {
         display: block;
     }
 }
 
-html:is([data-text-size="1"], [data-text-size="2"]) .cs-line:has(button:nth-of-type(8)) .cs-tab-label {
+html:is([data-text-size="1"], [data-text-size="2"]) .cs-line:has(button:nth-of-type(7)) .cs-tab-label {
     display: none;
 }
 
-html:is([data-text-size="1"], [data-text-size="2"]) .cs-line:has(button:nth-of-type(8)) + .cs-mobile-step {
+html:is([data-text-size="1"], [data-text-size="2"]) .cs-line:has(button:nth-of-type(7)) + .cs-mobile-step {
     display: block;
 }
 

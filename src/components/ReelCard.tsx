@@ -3,8 +3,8 @@ import type { ProjectId } from '../data/projects';
 import { asset } from '../asset';
 
 const ITEMS: { id: ProjectId; name: string; summary: string; img: string }[] = [
-    { id: 'renaissance', name: 'Renaissance Gallery', summary: 'Data-driven art gallery', img: asset('img/projects/renaissance/renaissance.jpg') },
-    { id: 'recimeals', name: 'ReciMeals', summary: 'Recipe API search & meal guide', img: asset('img/projects/recimeals/recimeals.jpg') },
+    { id: 'elnido', name: 'El Nido, Palawan', summary: 'Tour packages and island guides', img: asset('img/projects/elnido/elnido.webp') },
+    { id: 'recimeals', name: 'ReciMeals', summary: 'Recipe API search & meal guide', img: asset('img/projects/recimeals/recimeals.webp') },
 ];
 
 export default function ReelCard() {
@@ -18,7 +18,7 @@ export default function ReelCard() {
     return (
         <article className="bento-card pj-reel reel-card-wrap">
             <div className="bento-text">
-                <h3 className="bento-title">Data &amp; API websites</h3>
+                <h3 className="bento-title">Web projects</h3>
                 <p className="bento-desc"><span className="reel-name">{current.name}</span> — {current.summary}.</p>
                 <button className="reel-spin" type="button" onClick={spin}>
                     <i className="bi bi-arrow-repeat" aria-hidden="true"></i>
@@ -28,7 +28,7 @@ export default function ReelCard() {
             <div className="reel">
                 {ITEMS.map((item, i) => (
                     <div className={i === front ? 'reel-item is-front' : 'reel-item'} key={item.id}>
-                        <img src={item.img} alt="" loading="lazy" />
+                        <img src={item.img} alt="" loading="lazy" decoding="async" />
                     </div>
                 ))}
             </div>
